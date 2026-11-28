@@ -16,7 +16,7 @@
     ],
     "landmark_count": 478,
     "detection_confidence": null,
-    "inference_ms": 87.29032899998401
+    "inference_ms": 23.355399956926703
   },
   "sg2": {
     "schema_version": "sg2.sg4.v2",

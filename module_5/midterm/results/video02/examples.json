@@ -16,7 +16,7 @@
     ],
     "landmark_count": 478,
     "detection_confidence": null,
-    "inference_ms": 24.325400000009267
+    "inference_ms": 22.180599975399673
   },
   "sg2": {
     "schema_version": "sg2.sg4.v2",
@@ -82,8 +82,8 @@
     "nod_count": 0,
     "validity_score": 1.0,
     "calibrating": true,
-    "blink_rate_bpm": 15.65,
-    "mean_blink_ms": 233,
+    "blink_rate_bpm": 18.26,
+    "mean_blink_ms": 211,
     "slow_blinks": 0,
     "longest_closure_s": 0.92,
     "head_down_s": 0.0,
@@ -101,8 +101,8 @@
     "driver_state": "DROWSY",
     "alert": true,
     "alert_level": 2,
-    "score": 0.7200000000000001,
-    "smoothed_score": 0.7134857704946592,
+    "score": 0.72,
+    "smoothed_score": 0.7134456690813714,
     "quality": 1.0,
     "status": "OK",
     "reason": "evidence supports current state",

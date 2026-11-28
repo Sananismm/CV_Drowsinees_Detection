@@ -1,0 +1,199 @@
+{
+  "created_utc": "2026-11-28T09:56:46.311293+00:00",
+  "platform": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "python": "3.12.7"
+  },
+  "sg5_decision": {
+    "n": 27000,
+    "mean_ms": 0.016212751838827023,
+    "p50_ms": 0.015700003132224083,
+    "p95_ms": 0.016700010746717453,
+    "p99_ms": 0.03539997851476073,
+    "max_ms": 0.5916000227443874,
+    "equivalent_rate_hz": 61679.84373912116,
+    "scope": "DecisionEngine.step() per SG4 row, config stable_c (v3); no I/O"
+  },
+  "sg4_sg5": {
+    "sg4_only": {
+      "n": 67115,
+      "mean_ms": 0.2525938315041447,
+      "p50_ms": 0.23859995417296886,
+      "p95_ms": 0.3291000030003488,
+      "p99_ms": 0.42810000013560057,
+      "max_ms": 2.6346000377088785,
+      "equivalent_rate_hz": 3958.9248638622885
+    },
+    "sg4_plus_sg5": {
+      "n": 67115,
+      "mean_ms": 0.26017943982701414,
+      "p50_ms": 0.23870001314207911,
+      "p95_ms": 0.35200000274926424,
+      "p99_ms": 0.45009999303147197,
+      "max_ms": 2.6848000125028193,
+      "equivalent_rate_hz": 3843.5012415464935
+    },
+    "inputs": [
+      "alert.jsonl",
+      "drowsy.jsonl",
+      "face_lost.jsonl",
+      "noisy.jsonl",
+      "yawns_nods.jsonl"
+    ],
+    "scope": "Per frame-cue record: real SG4 TemporalEngine push (+ SG5 step when SG4 emits)"
+  },
+  "pipeline": {
+    "sg1_ms": {
+      "n": 2927,
+      "mean_ms": 19.45407478688307,
+      "p50_ms": 19.32149997446686,
+      "p95_ms": 21.099200006574392,
+      "p99_ms": 22.427299991250038,
+      "max_ms": 54.69150003045797,
+      "equivalent_rate_hz": 51.40311276454283
+    },
+    "sg2_ms": {
+      "n": 2927,
+      "mean_ms": 1.4989081314821553,
+      "p50_ms": 1.442899985704571,
+      "p95_ms": 1.763500040397048,
+      "p99_ms": 2.3755000438541174,
+      "max_ms": 8.042000001296401,
+      "equivalent_rate_hz": 667.1522950583881
+    },
+    "sg3_ms": {
+      "n": 2927,
+      "mean_ms": 0.04313488229651031,
+      "p50_ms": 0.04150002496317029,
+      "p95_ms": 0.04569999873638153,
+      "p99_ms": 0.08769996929913759,
+      "max_ms": 0.7143999682739377,
+      "equivalent_rate_hz": 23183.093282276135
+    },
+    "sg4_ms": {
+      "n": 2927,
+      "mean_ms": 0.0734992483522594,
+      "p50_ms": 0.05870003951713443,
+      "p95_ms": 0.10050000855699182,
+      "p99_ms": 0.1327999634668231,
+      "max_ms": 1.8038999987766147,
+      "equivalent_rate_hz": 13605.581314346318
+    },
+    "sg5_ms": {
+      "n": 1168,
+      "mean_ms": 0.040180650900503975,
+      "p50_ms": 0.034100026823580265,
+      "p95_ms": 0.03880000440403819,
+      "p99_ms": 0.06719998782500625,
+      "max_ms": 5.445199960377067,
+      "equivalent_rate_hz": 24887.600812545752
+    },
+    "processing_ms": {
+      "n": 2927,
+      "mean_ms": 23.223223300541896,
+      "p50_ms": 22.93969999300316,
+      "p95_ms": 24.833599978592247,
+      "p99_ms": 29.22169998055324,
+      "max_ms": 69.58230002783239,
+      "equivalent_rate_hz": 43.06034468422244
+    },
+    "videos": [
+      "video01",
+      "video02",
+      "video03",
+      "video04",
+      "video05"
+    ],
+    "measured_on": "Windows-11-10.0.26200-SP0",
+    "scope": "Per video frame after the first; excludes video decode, annotation and display"
+  },
+  "detection_delay": {
+    "methods": {
+      "week5_A": {
+        "episodes_detected": "2/2",
+        "delays_s": [
+          1.3,
+          21.9
+        ],
+        "distance_m_at_100kmh": [
+          36.1,
+          608.3
+        ],
+        "false_drowsy_s": 7.5
+      },
+      "week5_B": {
+        "episodes_detected": "1/2",
+        "delays_s": [
+          21.2
+        ],
+        "distance_m_at_100kmh": [
+          588.9
+        ],
+        "false_drowsy_s": 7.8
+      },
+      "week5_C": {
+        "episodes_detected": "2/2",
+        "delays_s": [
+          1.3,
+          21.9
+        ],
+        "distance_m_at_100kmh": [
+          36.1,
+          608.3
+        ],
+        "false_drowsy_s": 11.6
+      },
+      "stable_c": {
+        "episodes_detected": "2/2",
+        "delays_s": [
+          1.3,
+          18.2
+        ],
+        "distance_m_at_100kmh": [
+          36.1,
+          505.6
+        ],
+        "false_drowsy_s": 25.4
+      },
+      "c_fast_recovery": {
+        "episodes_detected": "2/2",
+        "delays_s": [
+          1.3,
+          18.2
+        ],
+        "distance_m_at_100kmh": [
+          36.1,
+          505.6
+        ],
+        "false_drowsy_s": 23.9
+      },
+      "stable_c_v2": {
+        "episodes_detected": "2/2",
+        "delays_s": [
+          1.3,
+          21.9
+        ],
+        "distance_m_at_100kmh": [
+          36.1,
+          608.3
+        ],
+        "false_drowsy_s": 11.7
+      },
+      "threshold_a": {
+        "episodes_detected": "2/2",
+        "delays_s": [
+          1.3,
+          9.6
+        ],
+        "distance_m_at_100kmh": [
+          36.1,
+          266.7
+        ],
+        "false_drowsy_s": 20.2
+      }
+    },
+    "scope": "Synthetic 60 s PERCLOS drives; episode 1 is a 2.2 s microsleep, episode 2 is gradual drowsiness"
+  }
+}

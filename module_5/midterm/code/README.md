@@ -10,7 +10,8 @@ package imports, tests and viva commands keep working unchanged.
 | `run_demo.py` | Real SG4 `TemporalEngine` on a scripted scenario → SG5 decisions → SG6 stream | numpy, PyYAML, jsonschema |
 | `run_pipeline.py` | SG1 landmarks → SG2 EAR → SG3 adapter → SG4 → SG5 on a saved video or camera | full `requirements.txt` + SG1 model |
 | `run_evaluate.py` | A / B / C controlled comparison on the two labelled synthetic drives | numpy, matplotlib |
-| `run_tests.py` | The 96-test SG5 regression suite | numpy, PyYAML, jsonschema |
+| `run_tests.py` | The 99-test SG5 regression suite | numpy, PyYAML, jsonschema |
+| `benchmark.py` | SG5, SG4+SG5 and per-stage pipeline latency plus detection delay → `results/latency/latency.json` (see [../latency.md](../latency.md)) | stdlib; numpy, PyYAML, jsonschema for the SG4 part |
 
 ## Setup (Windows, Python 3.11, from the repository root)
 
@@ -46,6 +47,9 @@ repository.
 
 # 5. Regression tests
 .\.venv\Scripts\python.exe module_5/midterm/code/run_tests.py
+
+# 6. Latency and detection delay (run step 2 first to include pipeline stages)
+.\.venv\Scripts\python.exe module_5/midterm/code/benchmark.py
 ```
 
 The original module commands (`python -m module_5.midterm.demo ...`) in

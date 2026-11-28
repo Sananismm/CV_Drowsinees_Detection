@@ -46,7 +46,7 @@ Where each item of the post-midterm advisory lives:
 | Primary and backup algorithm with reason | [Selected algorithms](#selected-algorithms-and-reason) below |
 | README presented at the midterm evaluation | [midterm/README_mid_evaluation.md](midterm/README_mid_evaluation.md) |
 | Executable code, run commands, packages | [midterm/code/](midterm/code/README.md), [requirements.txt](midterm/code/requirements.txt) |
-| Latency / FPS | `midterm/latency.md` (added in a following commit) |
+| Latency / FPS | [midterm/latency.md](midterm/latency.md): about 23 ms per frame for the whole pipeline on a Ryzen 5 4500U laptop (≈ 43 FPS), under 0.1 ms for SG5, and 1.3 s from microsleep onset to DROWSY |
 | Demo video | [midterm/demo_link.md](midterm/demo_link.md) |
 | AI-generated and open-source code | [midterm/SOURCE_ATTRIBUTION.md](midterm/SOURCE_ATTRIBUTION.md), summarised below |
 | Project board | [Team project board](https://github.com/users/Sananismm/projects/2) |
