@@ -43,7 +43,7 @@
       "reason": "prolonged eye-closure override"
     }
   ],
-  "processing_wall_seconds": 0.45530349999899045,
+  "processing_wall_seconds": 2.2523276999709196,
   "config": {
     "config_id": "midterm_c_v2",
     "method": "C",

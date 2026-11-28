@@ -36,3 +36,32 @@ payload is available only for usable observations. SG3 geometry and the native
 hard-state availability adapter also require the relevant owners' acceptance.
 Jetson deployment, GPIO operation and real-driver accuracy are not established
 by the PC demonstrations.
+
+## Post-midterm submission
+
+Where each item of the post-midterm advisory lives:
+
+| Advisory item | Location |
+| --- | --- |
+| Primary and backup algorithm with reason | [Selected algorithms](#selected-algorithms-and-reason) below |
+| README presented at the midterm evaluation | [midterm/README_mid_evaluation.md](midterm/README_mid_evaluation.md) |
+| Executable code, run commands, packages | [midterm/code/](midterm/code/README.md), [requirements.txt](midterm/code/requirements.txt) |
+| Latency / FPS | `midterm/latency.md` (added in a following commit) |
+| Demo video | [midterm/demo_link.md](midterm/demo_link.md) |
+| AI-generated and open-source code | [midterm/SOURCE_ATTRIBUTION.md](midterm/SOURCE_ATTRIBUTION.md), summarised below |
+| Project board | [Team project board](https://github.com/users/Sananismm/projects/2) |
+
+### Selected algorithms and reason
+
+| Role | Method | Reason |
+| --- | --- | --- |
+| Primary | Robust C: weighted PERCLOS, eye-closure, long-blink and yawn evidence with smoothing, hysteresis and an eye-closure override | Detected both labelled drowsy episodes, uses real time instead of frame counts, and handles face loss and stale input explicitly instead of guessing a state |
+| Backup | A: fixed thresholds on the same SG4 fields | Simplest rule to explain and verify; also detected both episodes, so it is a safe fallback if C misbehaves on the Jetson |
+
+B had the highest sample accuracy (75.2%) but missed one of the two drowsy
+episodes, which is the failure that matters for a driver, so it was not selected.
+
+### AI-generated and open-source code
+
+- **AI tools:** ChatGPT (OpenAI) and Claude (Anthropic) were used for code assistance. All AI-assisted code was reviewed, run and tested by the subgroup members. The table in [SOURCE_ATTRIBUTION.md](midterm/SOURCE_ATTRIBUTION.md#ai-tools-used) lists which files each tool helped with.
+- **Open source:** MediaPipe Face Landmarker (Apache 2.0), OpenCV, NumPy, SciPy, Matplotlib, PyYAML, jsonschema; EAR from Soukupová & Čech (CVWW 2016); design references [e-candeloro/Driver-State-Detection](https://github.com/e-candeloro/Driver-State-Detection) and [akshaybahadur21/Drowsiness_Detection](https://github.com/akshaybahadur21/Drowsiness_Detection) (both MIT).

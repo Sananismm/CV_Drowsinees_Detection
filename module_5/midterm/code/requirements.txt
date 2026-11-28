@@ -1,0 +1,16 @@
+# SG5 midterm: packages needed to run the code in this folder.
+# Tested on Windows, Python 3.11. This is a PC environment, not a Jetson install list.
+# Copied from ../requirements-pc.txt (full vision pipeline + plots + tests).
+# The decision engine itself (engine.py) needs only the Python standard library;
+# replaying the real SG4 engine needs just numpy, PyYAML and jsonschema.
+
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21
+jax==0.4.35
+jaxlib==0.4.35
+scipy==1.15.3
+matplotlib==3.10.3
+PyYAML==6.0.2
+jsonschema==4.23.0
+pytest==8.3.5
