@@ -1,12 +1,12 @@
 {
   "evidence_kind": "real_SG4_implementation_on_synthetic_frame_cues",
   "input_file": "interfaces/mocks/drowsy.jsonl",
-  "input_sha256": "9ccc14cc7a84e1390afd5d80093aa510564d6489573220ac580cd4022d79f58c",
+  "input_sha256": "9ff6c211c0974a0d43d5272d7c86c9e6514061f3be3f13c55d82180c5b8ff67e",
   "sg4_vectors": 900,
   "states": {
-    "NORMAL": 636,
-    "WARNING": 201,
-    "DROWSY": 63
+    "NORMAL": 557,
+    "WARNING": 198,
+    "DROWSY": 145
   },
   "statuses": {
     "OK": 900
@@ -19,7 +19,7 @@
       "reason": "evidence supports current state"
     },
     {
-      "time_s": 63.6,
+      "time_s": 55.7,
       "driver_state": "WARNING",
       "status": "OK",
       "reason": "sustained higher-risk evidence confirmed"
@@ -29,29 +29,35 @@
       "driver_state": "DROWSY",
       "status": "OK",
       "reason": "prolonged eye-closure override"
-    },
-    {
-      "time_s": 78.8,
-      "driver_state": "WARNING",
-      "status": "OK",
-      "reason": "sustained lower-risk evidence confirmed"
-    },
-    {
-      "time_s": 87.0,
-      "driver_state": "DROWSY",
-      "status": "OK",
-      "reason": "prolonged eye-closure override"
     }
   ],
-  "processing_wall_seconds": 2.2523276999709196,
+  "processing_wall_seconds": 0.5454086770000117,
   "config": {
-    "config_id": "midterm_c_v2",
+    "config_id": "midterm_c_v3",
     "method": "C",
     "weights": [
       0.45,
       0.2,
       0.2,
       0.15
+    ],
+    "score_ranges": [
+      [
+        0.075,
+        0.15
+      ],
+      [
+        0.4,
+        2.0
+      ],
+      [
+        1.0,
+        6.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
     ],
     "warn_score": 0.2,
     "drowsy_score": 0.5,
@@ -65,9 +71,9 @@
     "microsleep_s": 1.5,
     "max_gap_s": 0.5,
     "min_quality": 0.55,
-    "a_drowsy_perclos": 0.22,
+    "a_drowsy_perclos": 0.15,
     "a_drowsy_closure_s": 1.5,
-    "a_warn_perclos": 0.1,
+    "a_warn_perclos": 0.075,
     "a_warn_yawns": 2,
     "a_warn_long_blinks": 3
   },

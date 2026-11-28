@@ -50,9 +50,14 @@ def _session(value):
 class Config:
     """Immutable rules; scores are engineering evidence, not probabilities."""
 
-    config_id: str = "midterm_c_v2"
+    config_id: str = "midterm_c_v3"
     method: str = "C"
     weights: tuple = (0.45, 0.20, 0.20, 0.15)
+    # (no evidence, full evidence) anchors per cue, in SG4 units. See
+    # module_5/midterm/DECISION_RATIONALE.md for the physiology and sources.
+    # PERCLOS P80 over 60 s: 0.075 "questionable", 0.15 "drowsy" (Wierwille 1994).
+    # Eye closure: 0.40 s is the upper end of an alert blink; 2.0 s is a microsleep.
+    score_ranges: tuple = ((0.075, 0.15), (0.40, 2.00), (1.0, 6.0), (0.0, 3.0))
     warn_score: float = 0.20
     drowsy_score: float = 0.50
     enter_warn: float = 0.20
@@ -65,9 +70,9 @@ class Config:
     microsleep_s: float = 1.5
     max_gap_s: float = 0.5
     min_quality: float = 0.55
-    a_drowsy_perclos: float = 0.22
+    a_drowsy_perclos: float = 0.15
     a_drowsy_closure_s: float = 1.5
-    a_warn_perclos: float = 0.10
+    a_warn_perclos: float = 0.075
     a_warn_yawns: int = 2
     a_warn_long_blinks: int = 3
 
@@ -80,6 +85,12 @@ class Config:
         weights = [_number(w, "weight") for w in self.weights]
         if sum(weights) <= 0:
             raise ValueError("at least one weight must be positive")
+        if (not isinstance(self.score_ranges, tuple) or len(self.score_ranges) != 4
+                or any(not isinstance(pair, tuple) or len(pair) != 2 for pair in self.score_ranges)):
+            raise ValueError("score_ranges must be four immutable (low, high) pairs")
+        for low, high in self.score_ranges:
+            if not _number(low, "score range low") < _number(high, "score range high"):
+                raise ValueError("each score range needs low < high")
         for name in ("warn_score", "drowsy_score", "enter_warn", "exit_warn",
                      "enter_drowsy", "exit_drowsy", "min_quality",
                      "a_drowsy_perclos", "a_warn_perclos"):
@@ -102,10 +113,15 @@ class Config:
 
 # These preserve the Week 5 weights and thresholds, not its timestamp/quality
 # bugs. The original frozen implementation remains the experiment reference.
+# v3 (post-midterm) anchors PERCLOS to the literature; v2 is the configuration
+# shown at the midterm evaluation, kept so results can be compared directly.
+MIDTERM_V2 = dict(score_ranges=((0.05, 0.30), (0.40, 2.00), (1.0, 6.0), (0.0, 3.0)),
+                  a_drowsy_perclos=0.22, a_warn_perclos=0.10)
 CONFIGURATIONS = MappingProxyType({
-    "threshold_a": Config(config_id="midterm_a_v2", method="A"),
-    "weighted_b": Config(config_id="midterm_b_v2", method="B"),
+    "threshold_a": Config(config_id="midterm_a_v3", method="A"),
+    "weighted_b": Config(config_id="midterm_b_v3", method="B"),
     "stable_c": Config(),
+    "stable_c_v2": Config(config_id="midterm_c_v2", **MIDTERM_V2),
 })
 
 
@@ -136,10 +152,9 @@ def _observation(row, session_id):
 def drowsiness_score(row, config=None):
     """Normalize SG4 fractions, durations and counts before weighting them."""
     config = config or CONFIGURATIONS["stable_c"]
-    limits = (("perclos", 0.05, 0.30), ("eye_closure_s", 0.40, 2.00),
-              ("long_blinks", 1.0, 6.0), ("yawn_count", 0.0, 3.0))
+    names = ("perclos", "eye_closure_s", "long_blinks", "yawn_count")
     contributions = [weight * min(1.0, max(0.0, (row[name] - low) / (high - low)))
-                     for (name, low, high), weight in zip(limits, config.weights)]
+                     for name, (low, high), weight in zip(names, config.score_ranges, config.weights)]
     return sum(contributions) / sum(config.weights)
 
 

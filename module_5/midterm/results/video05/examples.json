@@ -16,7 +16,7 @@
     ],
     "landmark_count": 478,
     "detection_confidence": null,
-    "inference_ms": 13.406599988229573
+    "inference_ms": 20.332097999983034
   },
   "sg2": {
     "schema_version": "sg2.sg4.v2",
@@ -73,19 +73,19 @@
   },
   "sg4": {
     "schema": "sg4.output.v1.1",
-    "time_s": 0.0,
-    "perclos": 0.0,
+    "time_s": 23.92,
+    "perclos": 0.2224,
     "face_valid": 1,
-    "long_blinks": 0,
-    "yawn_count": 0,
+    "long_blinks": 5,
+    "yawn_count": 4,
     "eye_closure_s": 0.0,
     "nod_count": 0,
     "validity_score": 1.0,
     "calibrating": true,
-    "blink_rate_bpm": 0.0,
-    "mean_blink_ms": 0,
+    "blink_rate_bpm": 12.54,
+    "mean_blink_ms": 200,
     "slow_blinks": 0,
-    "longest_closure_s": 0.0,
+    "longest_closure_s": 1.36,
     "head_down_s": 0.0,
     "face_absent_s": 0.0,
     "perclos_vs_baseline": null,
@@ -96,18 +96,18 @@
   },
   "sg6": {
     "schema_version": "sg5.sg6.v2",
-    "time_s": 0.0,
+    "time_s": 23.92,
     "session_id": "midterm-video",
-    "driver_state": "NORMAL",
-    "alert": false,
-    "alert_level": 0,
-    "score": 0.0,
-    "smoothed_score": 0.0,
+    "driver_state": "DROWSY",
+    "alert": true,
+    "alert_level": 2,
+    "score": 0.7600000000000001,
+    "smoothed_score": 0.7576135224440003,
     "quality": 1.0,
     "status": "OK",
     "reason": "evidence supports current state",
     "transition": false,
     "alert_event": false,
-    "config_id": "midterm_c_v2"
+    "config_id": "midterm_c_v3"
   }
 }

@@ -89,31 +89,39 @@ An optional live-camera run must be explicitly selected by the operator:
 
 ```powershell
 .\.venv\Scripts\python.exe -m module_5.midterm.evaluate --plot
+.\.venv\Scripts\python.exe -m module_5.midterm.evaluate --plot --dataset sg4_aligned
 .\.venv\Scripts\python.exe -m unittest discover -s module_5/midterm/tests -v
 ```
 
-Evaluation uses the same two preserved synthetic drives, 5,400 labelled rows.
-Labels are explicitly excluded from decision inputs. Results and saved PNGs
-are under `results/evaluation/`; plots use a headless backend and do not open
-windows. Source hashes, configurations and timing scope are recorded in
-`evaluation.json`.
+Evaluation uses two synthetic drives, 5,400 labelled rows, in two versions.
+`--dataset week5` (default) is the preserved Week 5 data with a **30-second
+PERCLOS window** and checks exact parity with the saved Week 5 predictions.
+`--dataset sg4_aligned` regenerates the same scenarios, seeds and labels with
+SG4's **60-second** window (`data/make_sg4_aligned_drives.py`), which is the
+window the literature thresholds are defined on. Labels are explicitly excluded
+from decision inputs. Results are under `results/evaluation/` and
+`results/evaluation_sg4_aligned/`; `evaluation.json` records source hashes,
+configurations and timing scope.
 
-The preserved synthetic drives use a **30-second PERCLOS window**, while actual
-SG4 uses **60 seconds**. Their distributions are not interchangeable; the
-thresholds still need independent evaluation on real SG4 recordings.
+Post-midterm, C and A use **v3** thresholds anchored to drowsiness physiology
+(PERCLOS 0.075 questionable / 0.15 drowsy). The reasons and sources for every
+threshold are in [DECISION_RATIONALE.md](DECISION_RATIONALE.md). The midterm
+configuration is kept as `stable_c_v2` for comparison.
 
-| Method | Overall accuracy | Drowsy episodes detected | State changes |
-| --- | ---: | ---: | ---: |
-| Preserved Week 5 A | 71.4% | 2/2 | 22 |
-| Preserved Week 5 B | 75.2% | 1/2 | 18 |
-| Preserved Week 5 C | 65.8% | 2/2 | 11 |
-| Robust midterm C | 64.1% | 2/2 | 27 |
-| C faster-recovery sensitivity run | 64.0% | 2/2 | 27 |
+| Method | Accuracy 30 s / 60 s | Episodes detected 60 s | Gradual-episode delay 60 s | False DROWSY time 60 s |
+| --- | ---: | ---: | ---: | ---: |
+| Preserved Week 5 A | 71.4% / 71.3% | 2/2 | 21.9 s | 7.5 s |
+| Preserved Week 5 B | 75.2% / 72.8% | 1/2 | 21.2 s | 7.8 s |
+| Preserved Week 5 C | 65.8% / 72.5% | 2/2 | 21.9 s | 11.6 s |
+| **C v3 (primary)** | 66.3% / 70.3% | 2/2 | **18.2 s** | 25.4 s |
+| C v3 faster recovery | 66.5% / 70.2% | 2/2 | 18.2 s | 23.9 s |
+| C v2 (shown at midterm) | 64.1% / 71.0% | 2/2 | 21.9 s | 11.7 s |
+| **A v3 (backup)** | 65.4% / 63.1% | 2/2 | **9.6 s** | 20.2 s |
 
-The new C state-change count includes transitions into and out of evaluation
-abstention (`UNKNOWN`), so it is **not** a like-for-like flicker improvement.
-UNKNOWN is an evaluation label for non-OK status, not a new legacy driver-state
-enum. Invalid samples remain in the accuracy denominator.
+Every method except B catches the scripted microsleep 1.3 s after it starts. Moving to the
+literature thresholds detects the gradual drowsy episode earlier, at the cost
+of more false DROWSY time on these noisy synthetic drives; see the rationale
+for why that trade is accepted and what real recordings must confirm.
 
 Strict midterm event matching requires a new DROWSY onset inside its labelled
 episode, one-to-one. The preserved evaluator allowed a five-second grace period

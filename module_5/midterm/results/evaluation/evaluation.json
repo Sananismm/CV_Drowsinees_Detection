@@ -1,18 +1,20 @@
 {
   "schema_version": "sg5.evaluation.v2",
-  "created_utc": "2026-10-27T22:12:49.044819+00:00",
+  "created_utc": "2026-11-28T09:14:34.480570+00:00",
   "dataset": {
     "kind": "synthetic development data",
+    "name": "week5",
+    "perclos_window_s": 30,
     "files": [
       {
         "name": "drive1_synthetic.csv",
-        "sha256": "4cb0ba96260fe8362cbb76029f0bd74951d86b4a803c2355e49a0ad2656c3f19",
+        "sha256": "ad6da81a0ed21b7f5b10c49fda519b1ad0cca3c623a115f94da02afb2f96fc7a",
         "rows": 3000,
         "duration_s": 300.0
       },
       {
         "name": "drive2_synthetic.csv",
-        "sha256": "e1062e84ed3897abf479e8690a98ec560636fc309ebd3b9a5082b8f64b6f81f0",
+        "sha256": "6e3044cb77f308ded4ba4a7cc3280765ced86c7a01f230ec2feeeca8ff33807f",
         "rows": 2400,
         "duration_s": 240.0
       }
@@ -46,11 +48,101 @@
     "selection": "Development comparison, not an independent held-out or real-video accuracy estimate"
   },
   "implementations": {
-    "baseline_source": "module_5\\SG5_drowsiness_decision\\sg5_three_methods.py",
-    "baseline_sha256": "bc5d990cb7da1f9e24ff9be697999a46da6119aefd985f93edfd2cfb8cdaf6e1",
-    "engine_sha256": "926164536bcaa06ae97c8e980b0e5306ee8184dee19f7c134d4a5988983db98c",
+    "baseline_source": "module_5/SG5_drowsiness_decision/sg5_three_methods.py",
+    "baseline_sha256": "6ad5f783a57607bfbd7ccf26e3bf7fb5e1765f7f2f7619146773c971a7869898",
+    "engine_sha256": "f6ee3c3da162ee686710cbf7b2f91ef9dc6053a32cc887820648af5c3f5df737",
     "candidate_configurations": {
       "stable_c": {
+        "config_id": "midterm_c_v3",
+        "method": "C",
+        "weights": [
+          0.45,
+          0.2,
+          0.2,
+          0.15
+        ],
+        "score_ranges": [
+          [
+            0.075,
+            0.15
+          ],
+          [
+            0.4,
+            2.0
+          ],
+          [
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            3.0
+          ]
+        ],
+        "warn_score": 0.2,
+        "drowsy_score": 0.5,
+        "enter_warn": 0.2,
+        "exit_warn": 0.14,
+        "enter_drowsy": 0.65,
+        "exit_drowsy": 0.53,
+        "smoothing_s": 2.0,
+        "confirm_s": 1.0,
+        "release_s": 3.0,
+        "microsleep_s": 1.5,
+        "max_gap_s": 0.5,
+        "min_quality": 0.55,
+        "a_drowsy_perclos": 0.15,
+        "a_drowsy_closure_s": 1.5,
+        "a_warn_perclos": 0.075,
+        "a_warn_yawns": 2,
+        "a_warn_long_blinks": 3
+      },
+      "c_fast_recovery": {
+        "config_id": "c_fast_recovery",
+        "method": "C",
+        "weights": [
+          0.45,
+          0.2,
+          0.2,
+          0.15
+        ],
+        "score_ranges": [
+          [
+            0.075,
+            0.15
+          ],
+          [
+            0.4,
+            2.0
+          ],
+          [
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            3.0
+          ]
+        ],
+        "warn_score": 0.2,
+        "drowsy_score": 0.5,
+        "enter_warn": 0.18,
+        "exit_warn": 0.12,
+        "enter_drowsy": 0.65,
+        "exit_drowsy": 0.53,
+        "smoothing_s": 2.0,
+        "confirm_s": 1.0,
+        "release_s": 1.5,
+        "microsleep_s": 1.5,
+        "max_gap_s": 0.5,
+        "min_quality": 0.55,
+        "a_drowsy_perclos": 0.15,
+        "a_drowsy_closure_s": 1.5,
+        "a_warn_perclos": 0.075,
+        "a_warn_yawns": 2,
+        "a_warn_long_blinks": 3
+      },
+      "stable_c_v2": {
         "config_id": "midterm_c_v2",
         "method": "C",
         "weights": [
@@ -58,6 +150,24 @@
           0.2,
           0.2,
           0.15
+        ],
+        "score_ranges": [
+          [
+            0.05,
+            0.3
+          ],
+          [
+            0.4,
+            2.0
+          ],
+          [
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            3.0
+          ]
         ],
         "warn_score": 0.2,
         "drowsy_score": 0.5,
@@ -77,40 +187,58 @@
         "a_warn_yawns": 2,
         "a_warn_long_blinks": 3
       },
-      "c_fast_recovery": {
-        "config_id": "c_fast_recovery",
-        "method": "C",
+      "threshold_a": {
+        "config_id": "midterm_a_v3",
+        "method": "A",
         "weights": [
           0.45,
           0.2,
           0.2,
           0.15
         ],
+        "score_ranges": [
+          [
+            0.075,
+            0.15
+          ],
+          [
+            0.4,
+            2.0
+          ],
+          [
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            3.0
+          ]
+        ],
         "warn_score": 0.2,
         "drowsy_score": 0.5,
-        "enter_warn": 0.18,
-        "exit_warn": 0.12,
+        "enter_warn": 0.2,
+        "exit_warn": 0.14,
         "enter_drowsy": 0.65,
         "exit_drowsy": 0.53,
         "smoothing_s": 2.0,
         "confirm_s": 1.0,
-        "release_s": 1.5,
+        "release_s": 3.0,
         "microsleep_s": 1.5,
         "max_gap_s": 0.5,
         "min_quality": 0.55,
-        "a_drowsy_perclos": 0.22,
+        "a_drowsy_perclos": 0.15,
         "a_drowsy_closure_s": 1.5,
-        "a_warn_perclos": 0.1,
+        "a_warn_perclos": 0.075,
         "a_warn_yawns": 2,
         "a_warn_long_blinks": 3
       }
     }
   },
   "environment": {
-    "python": "3.11.0",
+    "python": "3.11.18",
     "numpy": "1.26.4",
-    "system": "Windows",
-    "architecture": "AMD64",
+    "system": "Linux",
+    "architecture": "x86_64",
     "timing_scope": "Local CPU decision processing only; Jetson FPS/memory not measured"
   },
   "baseline_parity": {
@@ -264,14 +392,14 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          0.3195000463165343,
-          0.32460002694278955,
-          0.311699986923486
+          0.684438999996928,
+          0.6669349999981478,
+          0.6350120000035986
         ],
-        "mean_run_ms": 0.31860002006093663,
-        "p95_run_ms": 0.324090028880164,
-        "mean_amortized_ms_per_row": 0.00010620000668697887,
-        "p95_amortized_ms_per_row": 0.00010803000962672134,
+        "mean_run_ms": 0.6621286666662248,
+        "p95_run_ms": 0.68268859999705,
+        "mean_amortized_ms_per_row": 0.00022070955555540827,
+        "p95_amortized_ms_per_row": 0.00022756286666568334,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
@@ -402,14 +530,14 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          3.9143000030890107,
-          3.9280999917536974,
-          4.093300027307123
+          6.994656999978588,
+          6.562158999997791,
+          6.456727999989198
         ],
-        "mean_run_ms": 3.9785666740499437,
-        "p95_run_ms": 4.07678002375178,
-        "mean_amortized_ms_per_row": 0.0013261888913499813,
-        "p95_amortized_ms_per_row": 0.0013589266745839268,
+        "mean_run_ms": 6.671181333321859,
+        "p95_run_ms": 6.951407199980508,
+        "mean_amortized_ms_per_row": 0.002223727111107286,
+        "p95_amortized_ms_per_row": 0.002317135733326836,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
@@ -550,14 +678,310 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          4.775899986270815,
-          4.703699960373342,
-          4.6722000115551054
+          7.610538000022871,
+          7.587921000009601,
+          7.5863200000014785
         ],
-        "mean_run_ms": 4.7172666527330875,
-        "p95_run_ms": 4.768679983681068,
-        "mean_amortized_ms_per_row": 0.0015724222175776958,
-        "p95_amortized_ms_per_row": 0.0015895599945603559,
+        "mean_run_ms": 7.59492633334465,
+        "p95_run_ms": 7.608276300021544,
+        "mean_amortized_ms_per_row": 0.002531642111114883,
+        "p95_amortized_ms_per_row": 0.002536092100007181,
+        "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
+      }
+    },
+    {
+      "sample_count": 3000,
+      "duration_s": 300.0,
+      "accuracy": 0.66,
+      "macro_f1": 0.6112478590240503,
+      "per_class": {
+        "NORMAL": {
+          "support": 2014,
+          "tp": 1212,
+          "fp": 23,
+          "fn": 802,
+          "precision": 0.9813765182186235,
+          "recall": 0.6017874875868917,
+          "f1": 0.7460757156048015
+        },
+        "WARNING": {
+          "support": 217,
+          "tp": 190,
+          "fp": 824,
+          "fn": 27,
+          "precision": 0.1873767258382643,
+          "recall": 0.8755760368663594,
+          "f1": 0.30869212022745735
+        },
+        "DROWSY": {
+          "support": 769,
+          "tp": 578,
+          "fp": 137,
+          "fn": 191,
+          "precision": 0.8083916083916084,
+          "recall": 0.7516254876462939,
+          "f1": 0.7789757412398921
+        }
+      },
+      "confusion": {
+        "rows": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY"
+        ],
+        "columns": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY",
+          "UNKNOWN"
+        ],
+        "counts": [
+          [
+            1212,
+            646,
+            120,
+            36
+          ],
+          [
+            10,
+            190,
+            17,
+            0
+          ],
+          [
+            13,
+            178,
+            578,
+            0
+          ]
+        ]
+      },
+      "drowsy_precision": 0.8083916083916084,
+      "drowsy_recall": 0.7516254876462939,
+      "drowsy_f1": 0.7789757412398921,
+      "false_drowsy_duration_s": 13.7,
+      "invalid_duration_s": 3.6,
+      "unknown_duration_s": 3.6,
+      "state_changes": 11,
+      "evaluated_prediction_changes": 11,
+      "driver_state_changes": 7,
+      "availability_status_changes": 4,
+      "input_availability_changes": 4,
+      "events": {
+        "ground_truth_events": 2,
+        "predicted_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alert_events": 0,
+        "late_alert_events": 0,
+        "covered_events": 2,
+        "preexisting_alert_events": 0,
+        "event_precision": 1.0,
+        "event_recall": 1.0,
+        "event_f1": 1.0,
+        "coverage": 1.0,
+        "mean_latency_s": 9.55,
+        "latencies_s": [
+          1.3,
+          17.8
+        ],
+        "ground_truth": [
+          {
+            "start_s": 75.0,
+            "end_s": 80.2
+          },
+          {
+            "start_s": 140.0,
+            "end_s": 211.7
+          }
+        ],
+        "predicted": [
+          {
+            "start_s": 76.3,
+            "end_s": 80.2
+          },
+          {
+            "start_s": 157.8,
+            "end_s": 225.4
+          }
+        ],
+        "matches": [
+          {
+            "ground_truth_index": 0,
+            "prediction_index": 0,
+            "latency_s": 1.3
+          },
+          {
+            "ground_truth_index": 1,
+            "prediction_index": 1,
+            "latency_s": 17.8
+          }
+        ],
+        "late_matches": []
+      },
+      "drive": "drive1_synthetic",
+      "method": "stable_c",
+      "processing_benchmark": {
+        "clock": "time.perf_counter",
+        "repeats": 3,
+        "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
+        "run_ms": [
+          31.005112000002555,
+          27.088669999983495,
+          30.349843000010424
+        ],
+        "mean_run_ms": 29.48120833333216,
+        "p95_run_ms": 30.93958510000334,
+        "mean_amortized_ms_per_row": 0.009827069444444054,
+        "p95_amortized_ms_per_row": 0.010313195033334447,
+        "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
+      }
+    },
+    {
+      "sample_count": 3000,
+      "duration_s": 300.0,
+      "accuracy": 0.6596666666666666,
+      "macro_f1": 0.6105211209066148,
+      "per_class": {
+        "NORMAL": {
+          "support": 2014,
+          "tp": 1225,
+          "fp": 22,
+          "fn": 789,
+          "precision": 0.9823576583801122,
+          "recall": 0.6082423038728898,
+          "f1": 0.7513032812020853
+        },
+        "WARNING": {
+          "support": 217,
+          "tp": 191,
+          "fp": 841,
+          "fn": 26,
+          "precision": 0.18507751937984496,
+          "recall": 0.880184331797235,
+          "f1": 0.30584467574059243
+        },
+        "DROWSY": {
+          "support": 769,
+          "tp": 563,
+          "fp": 122,
+          "fn": 206,
+          "precision": 0.8218978102189781,
+          "recall": 0.7321196358907672,
+          "f1": 0.7744154057771665
+        }
+      },
+      "confusion": {
+        "rows": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY"
+        ],
+        "columns": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY",
+          "UNKNOWN"
+        ],
+        "counts": [
+          [
+            1225,
+            648,
+            105,
+            36
+          ],
+          [
+            9,
+            191,
+            17,
+            0
+          ],
+          [
+            13,
+            193,
+            563,
+            0
+          ]
+        ]
+      },
+      "drowsy_precision": 0.8218978102189781,
+      "drowsy_recall": 0.7321196358907672,
+      "drowsy_f1": 0.7744154057771665,
+      "false_drowsy_duration_s": 12.2,
+      "invalid_duration_s": 3.6,
+      "unknown_duration_s": 3.6,
+      "state_changes": 11,
+      "evaluated_prediction_changes": 11,
+      "driver_state_changes": 7,
+      "availability_status_changes": 4,
+      "input_availability_changes": 4,
+      "events": {
+        "ground_truth_events": 2,
+        "predicted_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alert_events": 0,
+        "late_alert_events": 0,
+        "covered_events": 2,
+        "preexisting_alert_events": 0,
+        "event_precision": 1.0,
+        "event_recall": 1.0,
+        "event_f1": 1.0,
+        "coverage": 1.0,
+        "mean_latency_s": 9.55,
+        "latencies_s": [
+          1.3,
+          17.8
+        ],
+        "ground_truth": [
+          {
+            "start_s": 75.0,
+            "end_s": 80.2
+          },
+          {
+            "start_s": 140.0,
+            "end_s": 211.7
+          }
+        ],
+        "predicted": [
+          {
+            "start_s": 76.3,
+            "end_s": 78.7
+          },
+          {
+            "start_s": 157.8,
+            "end_s": 223.9
+          }
+        ],
+        "matches": [
+          {
+            "ground_truth_index": 0,
+            "prediction_index": 0,
+            "latency_s": 1.3
+          },
+          {
+            "ground_truth_index": 1,
+            "prediction_index": 1,
+            "latency_s": 17.8
+          }
+        ],
+        "late_matches": []
+      },
+      "drive": "drive1_synthetic",
+      "method": "c_fast_recovery",
+      "processing_benchmark": {
+        "clock": "time.perf_counter",
+        "repeats": 3,
+        "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
+        "run_ms": [
+          26.0641899999996,
+          24.114406999984794,
+          23.29865299998346
+        ],
+        "mean_run_ms": 24.492416666655952,
+        "p95_run_ms": 25.869211699998118,
+        "mean_amortized_ms_per_row": 0.008164138888885317,
+        "p95_amortized_ms_per_row": 0.008623070566666039,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
@@ -692,55 +1116,55 @@
         "late_matches": []
       },
       "drive": "drive1_synthetic",
-      "method": "stable_c",
+      "method": "stable_c_v2",
       "processing_benchmark": {
         "clock": "time.perf_counter",
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          17.429200001060963,
-          17.243599984794855,
-          17.14380003977567
+          24.42944800000646,
+          23.91459099999338,
+          23.33275300000537
         ],
-        "mean_run_ms": 17.27220000854383,
-        "p95_run_ms": 17.410639999434352,
-        "mean_amortized_ms_per_row": 0.005757400002847943,
-        "p95_amortized_ms_per_row": 0.005803546666478117,
+        "mean_run_ms": 23.892264000001735,
+        "p95_run_ms": 24.37796230000515,
+        "mean_amortized_ms_per_row": 0.007964088000000579,
+        "p95_amortized_ms_per_row": 0.008125987433335051,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
     {
       "sample_count": 3000,
       "duration_s": 300.0,
-      "accuracy": 0.5933333333333334,
-      "macro_f1": 0.531273700029298,
+      "accuracy": 0.6706666666666666,
+      "macro_f1": 0.6348522976310149,
       "per_class": {
         "NORMAL": {
           "support": 2014,
-          "tp": 1230,
-          "fp": 167,
-          "fn": 784,
-          "precision": 0.8804581245526127,
-          "recall": 0.6107249255213505,
-          "f1": 0.7211961301671065
+          "tp": 1106,
+          "fp": 3,
+          "fn": 908,
+          "precision": 0.9972948602344455,
+          "recall": 0.5491559086395233,
+          "f1": 0.7082933077169389
         },
         "WARNING": {
           "support": 217,
-          "tp": 63,
-          "fp": 1017,
-          "fn": 154,
-          "precision": 0.058333333333333334,
-          "recall": 0.2903225806451613,
-          "f1": 0.09714726291441789
+          "tp": 180,
+          "fp": 840,
+          "fn": 37,
+          "precision": 0.17647058823529413,
+          "recall": 0.8294930875576036,
+          "f1": 0.2910266774454325
         },
         "DROWSY": {
           "support": 769,
-          "tp": 487,
-          "fp": 0,
-          "fn": 282,
-          "precision": 1.0,
-          "recall": 0.6332899869960988,
-          "f1": 0.7754777070063694
+          "tp": 726,
+          "fp": 109,
+          "fn": 43,
+          "precision": 0.8694610778443114,
+          "recall": 0.9440832249674902,
+          "f1": 0.9052369077306732
         }
       },
       "confusion": {
@@ -757,53 +1181,52 @@
         ],
         "counts": [
           [
-            1230,
-            748,
-            0,
+            1106,
+            800,
+            72,
             36
           ],
           [
-            154,
-            63,
             0,
+            180,
+            37,
             0
           ],
           [
-            13,
-            269,
-            487,
+            3,
+            40,
+            726,
             0
           ]
         ]
       },
-      "drowsy_precision": 1.0,
-      "drowsy_recall": 0.6332899869960988,
-      "drowsy_f1": 0.7754777070063694,
-      "false_drowsy_duration_s": 0,
+      "drowsy_precision": 0.8694610778443114,
+      "drowsy_recall": 0.9440832249674902,
+      "drowsy_f1": 0.9052369077306732,
+      "false_drowsy_duration_s": 10.9,
       "invalid_duration_s": 3.6,
       "unknown_duration_s": 3.6,
-      "state_changes": 11,
-      "evaluated_prediction_changes": 11,
-      "driver_state_changes": 7,
+      "state_changes": 21,
+      "evaluated_prediction_changes": 21,
+      "driver_state_changes": 17,
       "availability_status_changes": 4,
       "input_availability_changes": 4,
       "events": {
         "ground_truth_events": 2,
-        "predicted_events": 2,
-        "detected_events": 2,
-        "missed_events": 0,
-        "false_alert_events": 0,
+        "predicted_events": 3,
+        "detected_events": 1,
+        "missed_events": 1,
+        "false_alert_events": 2,
         "late_alert_events": 0,
         "covered_events": 2,
-        "preexisting_alert_events": 0,
-        "event_precision": 1.0,
-        "event_recall": 1.0,
-        "event_f1": 1.0,
+        "preexisting_alert_events": 1,
+        "event_precision": 0.3333333333333333,
+        "event_recall": 0.5,
+        "event_f1": 0.4,
         "coverage": 1.0,
-        "mean_latency_s": 11.6,
+        "mean_latency_s": 1.3,
         "latencies_s": [
-          1.3,
-          21.9
+          1.3
         ],
         "ground_truth": [
           {
@@ -818,11 +1241,15 @@
         "predicted": [
           {
             "start_s": 76.3,
-            "end_s": 78.7
+            "end_s": 77.2
           },
           {
-            "start_s": 161.9,
-            "end_s": 208.2
+            "start_s": 136.8,
+            "end_s": 138.7
+          },
+          {
+            "start_s": 139.9,
+            "end_s": 220.6
           }
         ],
         "matches": [
@@ -830,30 +1257,25 @@
             "ground_truth_index": 0,
             "prediction_index": 0,
             "latency_s": 1.3
-          },
-          {
-            "ground_truth_index": 1,
-            "prediction_index": 1,
-            "latency_s": 21.9
           }
         ],
         "late_matches": []
       },
       "drive": "drive1_synthetic",
-      "method": "c_fast_recovery",
+      "method": "threshold_a",
       "processing_benchmark": {
         "clock": "time.perf_counter",
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          17.33040000544861,
-          17.570899974089116,
-          17.292500007897615
+          21.420680000005632,
+          20.550532999976667,
+          19.726808999990908
         ],
-        "mean_run_ms": 17.397933329145115,
-        "p95_run_ms": 17.546849977225065,
-        "mean_amortized_ms_per_row": 0.005799311109715038,
-        "p95_amortized_ms_per_row": 0.005848949992408355,
+        "mean_run_ms": 20.566007333324404,
+        "p95_run_ms": 21.333665300002735,
+        "mean_amortized_ms_per_row": 0.006855335777774801,
+        "p95_amortized_ms_per_row": 0.007111221766667578,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
@@ -962,14 +1384,14 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          0.2682000049389899,
-          0.2826999989338219,
-          0.2791000297293067
+          0.3533940000011171,
+          0.3799099999923783,
+          0.3668729999901643
         ],
-        "mean_run_ms": 0.2766666778673728,
-        "p95_run_ms": 0.2823400020133704,
-        "mean_amortized_ms_per_row": 0.00011527778244473867,
-        "p95_amortized_ms_per_row": 0.000117641667505571,
+        "mean_run_ms": 0.3667256666612199,
+        "p95_run_ms": 0.3786062999921569,
+        "mean_amortized_ms_per_row": 0.00015280236110884165,
+        "p95_amortized_ms_per_row": 0.00015775262499673204,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
@@ -1078,14 +1500,14 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          3.055199980735779,
-          3.0661000055260956,
-          3.2371999695897102
+          3.2717580000110047,
+          3.1654729999957,
+          3.22097200000826
         ],
-        "mean_run_ms": 3.1194999852838614,
-        "p95_run_ms": 3.2200899731833488,
-        "mean_amortized_ms_per_row": 0.0012997916605349423,
-        "p95_amortized_ms_per_row": 0.001341704155493062,
+        "mean_run_ms": 3.219401000004988,
+        "p95_run_ms": 3.26667940001073,
+        "mean_amortized_ms_per_row": 0.0013414170833354116,
+        "p95_amortized_ms_per_row": 0.0013611164166711376,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
@@ -1194,14 +1616,246 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          3.6354000330902636,
-          3.67429998004809,
-          3.6347999703139067
+          3.785078999982261,
+          3.7822570000116684,
+          3.8686949999942044
         ],
-        "mean_run_ms": 3.6481666611507535,
-        "p95_run_ms": 3.6704099853523076,
-        "mean_amortized_ms_per_row": 0.0015200694421461474,
-        "p95_amortized_ms_per_row": 0.0015293374938967947,
+        "mean_run_ms": 3.8120103333293778,
+        "p95_run_ms": 3.86033339999301,
+        "mean_amortized_ms_per_row": 0.0015883376388872406,
+        "p95_amortized_ms_per_row": 0.0016084722499970876,
+        "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
+      }
+    },
+    {
+      "sample_count": 2400,
+      "duration_s": 240.0,
+      "accuracy": 0.6670833333333334,
+      "macro_f1": 0.4389862086911267,
+      "per_class": {
+        "NORMAL": {
+          "support": 1617,
+          "tp": 1106,
+          "fp": 277,
+          "fn": 511,
+          "precision": 0.7997107736804049,
+          "recall": 0.683982683982684,
+          "f1": 0.7373333333333333
+        },
+        "WARNING": {
+          "support": 783,
+          "tp": 495,
+          "fp": 430,
+          "fn": 288,
+          "precision": 0.5351351351351351,
+          "recall": 0.632183908045977,
+          "f1": 0.5796252927400468
+        },
+        "DROWSY": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion": {
+        "rows": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY"
+        ],
+        "columns": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY",
+          "UNKNOWN"
+        ],
+        "counts": [
+          [
+            1106,
+            430,
+            0,
+            81
+          ],
+          [
+            277,
+            495,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "drowsy_precision": 0.0,
+      "drowsy_recall": 0.0,
+      "drowsy_f1": 0.0,
+      "false_drowsy_duration_s": 0,
+      "invalid_duration_s": 9.2,
+      "unknown_duration_s": 9.2,
+      "state_changes": 16,
+      "evaluated_prediction_changes": 16,
+      "driver_state_changes": 4,
+      "availability_status_changes": 12,
+      "input_availability_changes": 12,
+      "events": {
+        "ground_truth_events": 0,
+        "predicted_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alert_events": 0,
+        "late_alert_events": 0,
+        "covered_events": 0,
+        "preexisting_alert_events": 0,
+        "event_precision": null,
+        "event_recall": null,
+        "event_f1": null,
+        "coverage": null,
+        "mean_latency_s": null,
+        "latencies_s": [],
+        "ground_truth": [],
+        "predicted": [],
+        "matches": [],
+        "late_matches": []
+      },
+      "drive": "drive2_synthetic",
+      "method": "stable_c",
+      "processing_benchmark": {
+        "clock": "time.perf_counter",
+        "repeats": 3,
+        "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
+        "run_ms": [
+          19.44318799999678,
+          18.858265999995183,
+          14.188377000010632
+        ],
+        "mean_run_ms": 17.4966103333342,
+        "p95_run_ms": 19.38469579999662,
+        "mean_amortized_ms_per_row": 0.007290254305555917,
+        "p95_amortized_ms_per_row": 0.008076956583331926,
+        "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
+      }
+    },
+    {
+      "sample_count": 2400,
+      "duration_s": 240.0,
+      "accuracy": 0.6716666666666666,
+      "macro_f1": 0.44230312866485105,
+      "per_class": {
+        "NORMAL": {
+          "support": 1617,
+          "tp": 1112,
+          "fp": 272,
+          "fn": 505,
+          "precision": 0.8034682080924855,
+          "recall": 0.6876932591218305,
+          "f1": 0.7410863045651449
+        },
+        "WARNING": {
+          "support": 783,
+          "tp": 500,
+          "fp": 424,
+          "fn": 283,
+          "precision": 0.5411255411255411,
+          "recall": 0.6385696040868455,
+          "f1": 0.5858230814294082
+        },
+        "DROWSY": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion": {
+        "rows": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY"
+        ],
+        "columns": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY",
+          "UNKNOWN"
+        ],
+        "counts": [
+          [
+            1112,
+            424,
+            0,
+            81
+          ],
+          [
+            272,
+            500,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "drowsy_precision": 0.0,
+      "drowsy_recall": 0.0,
+      "drowsy_f1": 0.0,
+      "false_drowsy_duration_s": 0,
+      "invalid_duration_s": 9.2,
+      "unknown_duration_s": 9.2,
+      "state_changes": 16,
+      "evaluated_prediction_changes": 16,
+      "driver_state_changes": 4,
+      "availability_status_changes": 12,
+      "input_availability_changes": 12,
+      "events": {
+        "ground_truth_events": 0,
+        "predicted_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alert_events": 0,
+        "late_alert_events": 0,
+        "covered_events": 0,
+        "preexisting_alert_events": 0,
+        "event_precision": null,
+        "event_recall": null,
+        "event_f1": null,
+        "coverage": null,
+        "mean_latency_s": null,
+        "latencies_s": [],
+        "ground_truth": [],
+        "predicted": [],
+        "matches": [],
+        "late_matches": []
+      },
+      "drive": "drive2_synthetic",
+      "method": "c_fast_recovery",
+      "processing_benchmark": {
+        "clock": "time.perf_counter",
+        "repeats": 3,
+        "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
+        "run_ms": [
+          14.283486000010726,
+          14.467108999980383,
+          15.485328000011123
+        ],
+        "mean_run_ms": 14.74530766666741,
+        "p95_run_ms": 15.383506100008049,
+        "mean_amortized_ms_per_row": 0.006143878194444754,
+        "p95_amortized_ms_per_row": 0.006409794208336687,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
@@ -1304,46 +1958,46 @@
         "late_matches": []
       },
       "drive": "drive2_synthetic",
-      "method": "stable_c",
+      "method": "stable_c_v2",
       "processing_benchmark": {
         "clock": "time.perf_counter",
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          13.588399975560606,
-          16.511699999682605,
-          13.739800022449344
+          14.400045000002137,
+          15.515620000002173,
+          17.378431999986788
         ],
-        "mean_run_ms": 14.613299999230852,
-        "p95_run_ms": 16.23451000195928,
-        "mean_amortized_ms_per_row": 0.006088874999679522,
-        "p95_amortized_ms_per_row": 0.006764379167483033,
+        "mean_run_ms": 15.764698999997032,
+        "p95_run_ms": 17.192150799988326,
+        "mean_amortized_ms_per_row": 0.0065686245833320965,
+        "p95_amortized_ms_per_row": 0.007163396166661802,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     },
     {
       "sample_count": 2400,
       "duration_s": 240.0,
-      "accuracy": 0.6979166666666666,
-      "macro_f1": 0.46336786259658097,
+      "accuracy": 0.6341666666666667,
+      "macro_f1": 0.43047087924182287,
       "per_class": {
         "NORMAL": {
           "support": 1617,
-          "tp": 1124,
-          "fp": 221,
-          "fn": 493,
-          "precision": 0.8356877323420074,
-          "recall": 0.6951144094001237,
-          "f1": 0.7589466576637407
+          "tp": 831,
+          "fp": 81,
+          "fn": 786,
+          "precision": 0.9111842105263158,
+          "recall": 0.5139146567717996,
+          "f1": 0.6571767497034402
         },
         "WARNING": {
           "support": 783,
-          "tp": 551,
-          "fp": 412,
-          "fn": 232,
-          "precision": 0.5721703011422637,
-          "recall": 0.7037037037037037,
-          "f1": 0.6311569301260023
+          "tp": 691,
+          "fp": 705,
+          "fn": 92,
+          "precision": 0.49498567335243554,
+          "recall": 0.8825031928480205,
+          "f1": 0.6342358880220285
         },
         "DROWSY": {
           "support": 0,
@@ -1369,14 +2023,14 @@
         ],
         "counts": [
           [
-            1124,
-            412,
+            831,
+            705,
             0,
             81
           ],
           [
-            221,
-            551,
+            81,
+            691,
             0,
             11
           ],
@@ -1394,9 +2048,9 @@
       "false_drowsy_duration_s": 0,
       "invalid_duration_s": 9.2,
       "unknown_duration_s": 9.2,
-      "state_changes": 16,
-      "evaluated_prediction_changes": 16,
-      "driver_state_changes": 4,
+      "state_changes": 23,
+      "evaluated_prediction_changes": 23,
+      "driver_state_changes": 11,
       "availability_status_changes": 12,
       "input_availability_changes": 12,
       "events": {
@@ -1420,20 +2074,20 @@
         "late_matches": []
       },
       "drive": "drive2_synthetic",
-      "method": "c_fast_recovery",
+      "method": "threshold_a",
       "processing_benchmark": {
         "clock": "time.perf_counter",
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          13.656400027684867,
-          13.562999956775457,
-          13.709600025322288
+          15.244844000022795,
+          15.512763000003815,
+          17.54413900002305
         ],
-        "mean_run_ms": 13.643000003260871,
-        "p95_run_ms": 13.704280025558546,
-        "mean_amortized_ms_per_row": 0.00568458333469203,
-        "p95_amortized_ms_per_row": 0.005710116677316061,
+        "mean_run_ms": 16.100582000016555,
+        "p95_run_ms": 17.341001400021128,
+        "mean_amortized_ms_per_row": 0.0067085758333402315,
+        "p95_amortized_ms_per_row": 0.007225417250008803,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       }
     }
@@ -1541,14 +2195,14 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          0.5877000512555242,
-          0.6073000258766115,
-          0.5908000166527927
+          1.0378329999980451,
+          1.046844999990526,
+          1.001884999993763
         ],
-        "mean_run_ms": 0.5952666979283094,
-        "p95_run_ms": 0.6056500249542296,
-        "mean_amortized_ms_per_row": 0.00011023457369042767,
-        "p95_amortized_ms_per_row": 0.00011215741202856104,
+        "mean_run_ms": 1.0288543333274447,
+        "p95_run_ms": 1.045943799991278,
+        "mean_amortized_ms_per_row": 0.0001905285802458231,
+        "p95_amortized_ms_per_row": 0.0001936932962946811,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       },
       "method": "week5_A",
@@ -1655,14 +2309,14 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          6.9694999838247895,
-          6.994199997279793,
-          7.330499996896833
+          10.266414999989593,
+          9.727631999993491,
+          9.677699999997458
         ],
-        "mean_run_ms": 7.0980666593338055,
-        "p95_run_ms": 7.296869996935129,
-        "mean_amortized_ms_per_row": 0.0013144567887655196,
-        "p95_amortized_ms_per_row": 0.0013512722216546535,
+        "mean_run_ms": 9.890582333326847,
+        "p95_run_ms": 10.212536699989982,
+        "mean_amortized_ms_per_row": 0.0018315893209864531,
+        "p95_amortized_ms_per_row": 0.0018912104999981448,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       },
       "method": "week5_B",
@@ -1770,17 +2424,247 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          8.411300019361079,
-          8.377999940421432,
-          8.306999981869012
+          11.395617000005132,
+          11.37017800002127,
+          11.455014999995683
         ],
-        "mean_run_ms": 8.365433313883841,
-        "p95_run_ms": 8.407970011467114,
-        "mean_amortized_ms_per_row": 0.0015491543173858965,
-        "p95_amortized_ms_per_row": 0.0015570314836050212,
+        "mean_run_ms": 11.406936666674028,
+        "p95_run_ms": 11.449075199996628,
+        "mean_amortized_ms_per_row": 0.002112395679013709,
+        "p95_amortized_ms_per_row": 0.002120199111110487,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       },
       "method": "week5_C",
+      "drive": "OVERALL"
+    },
+    {
+      "sample_count": 5400,
+      "accuracy": 0.6631481481481482,
+      "macro_f1": 0.6623331296976533,
+      "per_class": {
+        "NORMAL": {
+          "support": 3631,
+          "tp": 2318,
+          "fp": 300,
+          "fn": 1313,
+          "precision": 0.8854087089381207,
+          "recall": 0.6383916276507849,
+          "f1": 0.7418787005920948
+        },
+        "WARNING": {
+          "support": 1000,
+          "tp": 685,
+          "fp": 1254,
+          "fn": 315,
+          "precision": 0.35327488396080453,
+          "recall": 0.685,
+          "f1": 0.46614494726097316
+        },
+        "DROWSY": {
+          "support": 769,
+          "tp": 578,
+          "fp": 137,
+          "fn": 191,
+          "precision": 0.8083916083916084,
+          "recall": 0.7516254876462939,
+          "f1": 0.7789757412398921
+        }
+      },
+      "confusion": {
+        "rows": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY"
+        ],
+        "columns": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY",
+          "UNKNOWN"
+        ],
+        "counts": [
+          [
+            2318,
+            1076,
+            120,
+            117
+          ],
+          [
+            287,
+            685,
+            17,
+            11
+          ],
+          [
+            13,
+            178,
+            578,
+            0
+          ]
+        ]
+      },
+      "events": {
+        "ground_truth_events": 2,
+        "predicted_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alert_events": 0,
+        "late_alert_events": 0,
+        "covered_events": 2,
+        "preexisting_alert_events": 0,
+        "event_precision": 1.0,
+        "event_recall": 1.0,
+        "event_f1": 1.0,
+        "coverage": 1.0,
+        "latencies_s": [
+          1.3,
+          17.8
+        ],
+        "mean_latency_s": 9.55
+      },
+      "duration_s": 540.0,
+      "false_drowsy_duration_s": 13.7,
+      "invalid_duration_s": 12.799999999999999,
+      "unknown_duration_s": 12.799999999999999,
+      "state_changes": 27,
+      "evaluated_prediction_changes": 27,
+      "input_availability_changes": 16,
+      "driver_state_changes": 11,
+      "availability_status_changes": 16,
+      "drowsy_precision": 0.8083916083916084,
+      "drowsy_recall": 0.7516254876462939,
+      "drowsy_f1": 0.7789757412398921,
+      "processing_benchmark": {
+        "clock": "time.perf_counter",
+        "repeats": 3,
+        "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
+        "run_ms": [
+          50.448299999999335,
+          45.94693599997868,
+          44.538220000021056
+        ],
+        "mean_run_ms": 46.97781866666636,
+        "p95_run_ms": 49.99816359999727,
+        "mean_amortized_ms_per_row": 0.00869959604938266,
+        "p95_amortized_ms_per_row": 0.00925891918518468,
+        "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
+      },
+      "method": "stable_c",
+      "drive": "OVERALL"
+    },
+    {
+      "sample_count": 5400,
+      "accuracy": 0.665,
+      "macro_f1": 0.6627819950603614,
+      "per_class": {
+        "NORMAL": {
+          "support": 3631,
+          "tp": 2337,
+          "fp": 294,
+          "fn": 1294,
+          "precision": 0.8882554161915621,
+          "recall": 0.6436243459102176,
+          "f1": 0.7464068987543915
+        },
+        "WARNING": {
+          "support": 1000,
+          "tp": 691,
+          "fp": 1265,
+          "fn": 309,
+          "precision": 0.3532719836400818,
+          "recall": 0.691,
+          "f1": 0.4675236806495263
+        },
+        "DROWSY": {
+          "support": 769,
+          "tp": 563,
+          "fp": 122,
+          "fn": 206,
+          "precision": 0.8218978102189781,
+          "recall": 0.7321196358907672,
+          "f1": 0.7744154057771665
+        }
+      },
+      "confusion": {
+        "rows": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY"
+        ],
+        "columns": [
+          "NORMAL",
+          "WARNING",
+          "DROWSY",
+          "UNKNOWN"
+        ],
+        "counts": [
+          [
+            2337,
+            1072,
+            105,
+            117
+          ],
+          [
+            281,
+            691,
+            17,
+            11
+          ],
+          [
+            13,
+            193,
+            563,
+            0
+          ]
+        ]
+      },
+      "events": {
+        "ground_truth_events": 2,
+        "predicted_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alert_events": 0,
+        "late_alert_events": 0,
+        "covered_events": 2,
+        "preexisting_alert_events": 0,
+        "event_precision": 1.0,
+        "event_recall": 1.0,
+        "event_f1": 1.0,
+        "coverage": 1.0,
+        "latencies_s": [
+          1.3,
+          17.8
+        ],
+        "mean_latency_s": 9.55
+      },
+      "duration_s": 540.0,
+      "false_drowsy_duration_s": 12.2,
+      "invalid_duration_s": 12.799999999999999,
+      "unknown_duration_s": 12.799999999999999,
+      "state_changes": 27,
+      "evaluated_prediction_changes": 27,
+      "input_availability_changes": 16,
+      "driver_state_changes": 11,
+      "availability_status_changes": 16,
+      "drowsy_precision": 0.8218978102189781,
+      "drowsy_recall": 0.7321196358907672,
+      "drowsy_f1": 0.7744154057771665,
+      "processing_benchmark": {
+        "clock": "time.perf_counter",
+        "repeats": 3,
+        "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
+        "run_ms": [
+          40.347676000010324,
+          38.58151599996518,
+          38.78398099999458
+        ],
+        "mean_run_ms": 39.237724333323364,
+        "p95_run_ms": 40.19130650000875,
+        "mean_amortized_ms_per_row": 0.007266245246911734,
+        "p95_amortized_ms_per_row": 0.007442834537038657,
+        "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
+      },
+      "method": "c_fast_recovery",
       "drive": "OVERALL"
     },
     {
@@ -1885,50 +2769,50 @@
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          31.017599976621568,
-          33.75529998447746,
-          30.883600062225014
+          38.8294930000086,
+          39.43021099999555,
+          40.711184999992156
         ],
-        "mean_run_ms": 31.88550000777468,
-        "p95_run_ms": 33.48152998369187,
-        "mean_amortized_ms_per_row": 0.005904722223661978,
-        "p95_amortized_ms_per_row": 0.00620028333031331,
+        "mean_run_ms": 39.65696299999877,
+        "p95_run_ms": 40.583087599992496,
+        "mean_amortized_ms_per_row": 0.007343882037036809,
+        "p95_amortized_ms_per_row": 0.007515386592591203,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       },
-      "method": "stable_c",
+      "method": "stable_c_v2",
       "drive": "OVERALL"
     },
     {
       "sample_count": 5400,
-      "accuracy": 0.6398148148148148,
-      "macro_f1": 0.6392561340455734,
+      "accuracy": 0.6544444444444445,
+      "macro_f1": 0.7002037197342892,
       "per_class": {
         "NORMAL": {
           "support": 3631,
-          "tp": 2354,
-          "fp": 388,
-          "fn": 1277,
-          "precision": 0.8584974471188913,
-          "recall": 0.6483062517212889,
-          "f1": 0.7387415659814844
+          "tp": 1937,
+          "fp": 84,
+          "fn": 1694,
+          "precision": 0.9584364176150421,
+          "recall": 0.533461856237951,
+          "f1": 0.6854210898796885
         },
         "WARNING": {
           "support": 1000,
-          "tp": 614,
-          "fp": 1429,
-          "fn": 386,
-          "precision": 0.30053842388644153,
-          "recall": 0.614,
-          "f1": 0.40354912914886626
+          "tp": 871,
+          "fp": 1545,
+          "fn": 129,
+          "precision": 0.3605132450331126,
+          "recall": 0.871,
+          "f1": 0.5099531615925059
         },
         "DROWSY": {
           "support": 769,
-          "tp": 487,
-          "fp": 0,
-          "fn": 282,
-          "precision": 1.0,
-          "recall": 0.6332899869960988,
-          "f1": 0.7754777070063694
+          "tp": 726,
+          "fp": 109,
+          "fn": 43,
+          "precision": 0.8694610778443114,
+          "recall": 0.9440832249674902,
+          "f1": 0.9052369077306732
         }
       },
       "confusion": {
@@ -1945,72 +2829,71 @@
         ],
         "counts": [
           [
-            2354,
-            1160,
-            0,
+            1937,
+            1505,
+            72,
             117
           ],
           [
-            375,
-            614,
-            0,
+            81,
+            871,
+            37,
             11
           ],
           [
-            13,
-            269,
-            487,
+            3,
+            40,
+            726,
             0
           ]
         ]
       },
       "events": {
         "ground_truth_events": 2,
-        "predicted_events": 2,
-        "detected_events": 2,
-        "missed_events": 0,
-        "false_alert_events": 0,
+        "predicted_events": 3,
+        "detected_events": 1,
+        "missed_events": 1,
+        "false_alert_events": 2,
         "late_alert_events": 0,
         "covered_events": 2,
-        "preexisting_alert_events": 0,
-        "event_precision": 1.0,
-        "event_recall": 1.0,
-        "event_f1": 1.0,
+        "preexisting_alert_events": 1,
+        "event_precision": 0.3333333333333333,
+        "event_recall": 0.5,
+        "event_f1": 0.4,
         "coverage": 1.0,
         "latencies_s": [
-          1.3,
-          21.9
+          1.3
         ],
-        "mean_latency_s": 11.6
+        "mean_latency_s": 1.3
       },
       "duration_s": 540.0,
-      "false_drowsy_duration_s": 0,
+      "false_drowsy_duration_s": 10.9,
       "invalid_duration_s": 12.799999999999999,
       "unknown_duration_s": 12.799999999999999,
-      "state_changes": 27,
-      "evaluated_prediction_changes": 27,
+      "state_changes": 44,
+      "evaluated_prediction_changes": 44,
       "input_availability_changes": 16,
-      "driver_state_changes": 11,
+      "driver_state_changes": 28,
       "availability_status_changes": 16,
-      "drowsy_precision": 1.0,
-      "drowsy_recall": 0.6332899869960988,
-      "drowsy_f1": 0.7754777070063694,
+      "drowsy_precision": 0.8694610778443114,
+      "drowsy_recall": 0.9440832249674902,
+      "drowsy_f1": 0.9052369077306732,
       "processing_benchmark": {
         "clock": "time.perf_counter",
         "repeats": 3,
         "scope": "whole-drive decision processing; parsing, metrics, plots and file I/O excluded",
         "run_ms": [
-          30.986800033133477,
-          31.133899930864573,
-          31.002100033219904
+          36.66552400002843,
+          36.06329599998048,
+          37.27094800001396
         ],
-        "mean_run_ms": 31.040933332405984,
-        "p95_run_ms": 31.120719941100106,
-        "mean_amortized_ms_per_row": 0.00574832098748259,
-        "p95_amortized_ms_per_row": 0.005763096285388908,
+        "mean_run_ms": 36.66658933334096,
+        "p95_run_ms": 37.210405600015406,
+        "mean_amortized_ms_per_row": 0.006790109135803881,
+        "p95_amortized_ms_per_row": 0.006890815851854705,
         "limitation": "Batch amortized CPU timings, not per-callback p95, alert delay or Jetson measurements"
       },
-      "method": "c_fast_recovery",
+      "method": "threshold_a",
       "drive": "OVERALL"
     }
   ]

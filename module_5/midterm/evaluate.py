@@ -26,11 +26,20 @@ from .metrics import STATES, PREDICTED_STATES, evaluate_predictions
 
 HERE = Path(__file__).resolve().parent
 BASELINE_ROOT = HERE.parent / "SG5_drowsiness_decision"
+# week5: the preserved drives (30 s PERCLOS), checked for exact Week 5 parity.
+# sg4_aligned: same scenarios with SG4's 60 s PERCLOS window (data/make_sg4_aligned_drives.py).
+DATASETS = {
+    "week5": (BASELINE_ROOT / "data", ("drive1_synthetic.csv", "drive2_synthetic.csv"), 30,
+              HERE / "results" / "evaluation"),
+    "sg4_aligned": (HERE / "data", ("drive1_synthetic_w60.csv", "drive2_synthetic_w60.csv"), 60,
+                    HERE / "results" / "evaluation_sg4_aligned"),
+}
 FIELDS = ("time_s", "face_valid", "perclos", "eye_closure_s", "long_blinks", "yawn_count")
 METHOD_LABELS = {
     "week5_A": "A threshold reference", "week5_B": "B weighted reference",
     "week5_C": "C Week 5 reference", "stable_c": "C robust midterm",
-    "c_fast_recovery": "C faster recovery",
+    "c_fast_recovery": "C faster recovery", "stable_c_v2": "C midterm v2 (pre-physiology)",
+    "threshold_a": "A backup v3 (literature PERCLOS)",
 }
 
 
@@ -85,7 +94,9 @@ def configurations():
     stable = CONFIGURATIONS["stable_c"]
     return {"stable_c": stable,
             "c_fast_recovery": replace(stable, config_id="c_fast_recovery", enter_warn=.18,
-                                       exit_warn=.12, release_s=1.5)}
+                                       exit_warn=.12, release_s=1.5),
+            "stable_c_v2": CONFIGURATIONS["stable_c_v2"],
+            "threshold_a": CONFIGURATIONS["threshold_a"]}
 
 
 def candidate_outputs(inputs, config):
@@ -211,10 +222,12 @@ def save_plots(output, traces, overall):
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
     color = {"week5_A": "#d95f02", "week5_B": "#7570b3", "week5_C": "#1b9e77",
-             "stable_c": "#2463a0", "c_fast_recovery": "#a6528f"}
+             "stable_c": "#2463a0", "c_fast_recovery": "#a6528f", "stable_c_v2": "#7f7f7f",
+             "threshold_a": "#e6ab02"}
     state_number = {name: i for i, name in enumerate(STATES)} | {"UNKNOWN": -1}
     for drive, trace in traces.items():
-        fig, axes = plt.subplots(6, 1, figsize=(12, 11), sharex=True)
+        fig, axes = plt.subplots(len(trace["predictions"]) + 1, 1,
+                                 figsize=(12, 1.85 * (len(trace["predictions"]) + 1)), sharex=True)
         gt = [state_number[state] for state in trace["truth"]]
         axes[0].step(trace["times"], gt, where="post", color="black")
         axes[0].set_title("Synthetic reference labels", loc="left", fontsize=10)
@@ -228,7 +241,7 @@ def save_plots(output, traces, overall):
             axis.set_ylim(-1.2, 2.2)
             axis.grid(alpha=.2)
         axes[-1].set_xlabel("Source time (seconds)")
-        fig.suptitle(drive + " | same inputs for all five configurations")
+        fig.suptitle(f"{drive} | same inputs for all {len(trace['predictions'])} configurations")
         fig.tight_layout()
         fig.savefig(output / (drive + "_timeline.png"), dpi=160)
         plt.close(fig)
@@ -251,7 +264,11 @@ def save_plots(output, traces, overall):
     fig.savefig(output / "overall_comparison.png", dpi=160)
     plt.close(fig)
 
-    fig, axes = plt.subplots(2, 3, figsize=(13, 8))
+    columns = 3
+    grid_rows = -(-len(overall) // columns)
+    fig, axes = plt.subplots(grid_rows, columns, figsize=(13, 4 * grid_rows), squeeze=False)
+    for axis in axes.flat[len(overall):]:
+        axis.axis("off")
     for axis, record in zip(axes.flat, overall):
         counts = np.asarray(record["confusion"]["counts"])
         normalized = counts / np.maximum(counts.sum(axis=1, keepdims=True), 1)
@@ -264,7 +281,6 @@ def save_plots(output, traces, overall):
         axis.set_yticks(range(3), STATES, fontsize=8)
         axis.set_title(METHOD_LABELS[record["method"]], fontsize=10)
         axis.set_xlabel("Predicted"); axis.set_ylabel("Synthetic reference")
-    axes.flat[-1].axis("off")
     fig.suptitle("Pooled confusion matrices | UNKNOWN retained as an error")
     fig.tight_layout()
     fig.savefig(output / "confusion_matrices.png", dpi=160)
@@ -273,10 +289,14 @@ def save_plots(output, traces, overall):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=HERE / "results" / "evaluation")
+    parser.add_argument("--dataset", choices=tuple(DATASETS), default="week5",
+                        help="week5: preserved 30 s PERCLOS drives; sg4_aligned: 60 s window like SG4")
+    parser.add_argument("--output", type=Path, help="default: results/evaluation[_sg4_aligned]")
     parser.add_argument("--plot", action="store_true", help="Save PNGs with the headless Agg backend")
     parser.add_argument("--repeats", type=int, default=3, help="Whole-drive CPU timing repeats (default 3)")
     args = parser.parse_args(argv)
+    data_root, filenames, perclos_window_s, default_output = DATASETS[args.dataset]
+    args.output = args.output or default_output
     if not 1 <= args.repeats <= 100:
         parser.error("--repeats must be between 1 and 100")
     baseline = load_baselines()
@@ -286,8 +306,8 @@ def main(argv=None):
                     for name, config in configs.items()})
     records, traces, files = [], {}, []
     args.output.mkdir(parents=True, exist_ok=True)
-    for filename in ("drive1_synthetic.csv", "drive2_synthetic.csv"):
-        path = BASELINE_ROOT / "data" / filename
+    for filename in filenames:
+        path = data_root / filename
         rows = load_rows(path)
         inputs = [input_observation(row) for row in rows]
         truth = [row["gt_state"] for row in rows]
@@ -303,7 +323,8 @@ def main(argv=None):
             record = dict(metrics, drive=path.stem, method=name, processing_benchmark=timing)
             records.append(record)
             predictions[name] = predicted
-        check_baseline_parity(path, predictions)
+        if args.dataset == "week5":
+            check_baseline_parity(path, predictions)
         files.append({"name": filename, "sha256": _sha256(path), "rows": len(rows),
                       "duration_s": records[-1]["duration_s"]})
         traces[path.stem] = {"times": times, "truth": truth, "predictions": predictions}
@@ -316,7 +337,8 @@ def main(argv=None):
                     method=name, drive="OVERALL") for name in runners]
     document = {
         "schema_version": "sg5.evaluation.v2", "created_utc": datetime.now(timezone.utc).isoformat(),
-        "dataset": {"kind": "synthetic development data", "files": files,
+        "dataset": {"kind": "synthetic development data", "name": args.dataset,
+                    "perclos_window_s": perclos_window_s, "files": files,
                     "total_rows": sum(item["rows"] for item in files),
                     "ground_truth": "Simulator reference labels; not independent real-driver annotations"},
         "protocol": {"sample_classes": list(STATES), "prediction_classes": list(PREDICTED_STATES),
@@ -339,8 +361,10 @@ def main(argv=None):
         "environment": {"python": platform.python_version(), "numpy": np.__version__,
                         "system": platform.system(), "architecture": platform.machine(),
                         "timing_scope": "Local CPU decision processing only; Jetson FPS/memory not measured"},
-        "baseline_parity": {"status": "PASS", "drive_method_comparisons": 6,
-                            "row_predictions_checked": sum(item["rows"] for item in files) * 3},
+        "baseline_parity": ({"status": "PASS", "drive_method_comparisons": 6,
+                             "row_predictions_checked": sum(item["rows"] for item in files) * 3}
+                            if args.dataset == "week5" else
+                            {"status": "NOT_APPLICABLE", "reason": "Week 5 saved predictions exist only for the 30 s drives"}),
         "results": records, "overall": overall,
     }
     (args.output / "evaluation.json").write_text(json.dumps(document, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -349,7 +373,9 @@ def main(argv=None):
         save_plots(args.output, traces, overall)
     print(f"SG5 fixed-data evaluation: {len(runners)} configurations, {len(files)} synthetic drives, "
           f"{sum(item['rows'] for item in files)} rows")
-    print("Original A/B/C parity: PASS; strict onset matching; no five-second detection grace")
+    print(f"Dataset {args.dataset} (PERCLOS window {perclos_window_s} s); "
+          + ("original A/B/C parity: PASS; " if args.dataset == "week5" else "")
+          + "strict onset matching; no five-second detection grace")
     for row in overall:
         events = row["events"]
         delay = "n/a" if events["mean_latency_s"] is None else f"{events['mean_latency_s']:.2f}s"

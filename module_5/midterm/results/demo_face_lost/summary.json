@@ -1,7 +1,7 @@
 {
   "evidence_kind": "real_SG4_implementation_on_synthetic_frame_cues",
   "input_file": "interfaces/mocks/face_lost.jsonl",
-  "input_sha256": "c8a06584dd7adc3e739fe62aa47e0fb8a1c960eff2fbeb329d8ba270a96402b1",
+  "input_sha256": "eb320572fa8b504afe8358ccce0b56d84e1fcb293a57e59ea1506633262def47",
   "sg4_vectors": 900,
   "states": {
     "NORMAL": 900
@@ -66,15 +66,33 @@
       "reason": "evidence supports current state"
     }
   ],
-  "processing_wall_seconds": 0.4409704999998212,
+  "processing_wall_seconds": 0.5056395910000333,
   "config": {
-    "config_id": "midterm_c_v2",
+    "config_id": "midterm_c_v3",
     "method": "C",
     "weights": [
       0.45,
       0.2,
       0.2,
       0.15
+    ],
+    "score_ranges": [
+      [
+        0.075,
+        0.15
+      ],
+      [
+        0.4,
+        2.0
+      ],
+      [
+        1.0,
+        6.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
     ],
     "warn_score": 0.2,
     "drowsy_score": 0.5,
@@ -88,9 +106,9 @@
     "microsleep_s": 1.5,
     "max_gap_s": 0.5,
     "min_quality": 0.55,
-    "a_drowsy_perclos": 0.22,
+    "a_drowsy_perclos": 0.15,
     "a_drowsy_closure_s": 1.5,
-    "a_warn_perclos": 0.1,
+    "a_warn_perclos": 0.075,
     "a_warn_yawns": 2,
     "a_warn_long_blinks": 3
   },

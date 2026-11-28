@@ -8,6 +8,7 @@
 | Device | PC, Python 3.11, pinned packages in [code/requirements.txt](code/requirements.txt) |
 | Same footage as the 28 Oct evaluation? | No. Re-generated from the same code and commands after the evaluation |
 | Length | 3 min 15 s, 1280×720 |
+| Decision configuration | `midterm_c_v2` (the configuration shown at the midterm). The later v3 physiology thresholds reach WARNING earlier, at 55.7 s, in the drowsy scenario; see [DECISION_RATIONALE.md](DECISION_RATIONALE.md) |
 
 ## What the video shows
 

@@ -38,9 +38,34 @@ class ConfigTests(unittest.TestCase):
                 Config(**changes)
 
     def test_score_normalizes_before_weighting(self):
-        self.assertAlmostEqual(drowsiness_score(row(perclos=0.175)), 0.225)
+        # v3: PERCLOS halfway between the 0.075 and 0.15 literature anchors.
+        self.assertAlmostEqual(drowsiness_score(row(perclos=0.1125)), 0.225)
+        self.assertAlmostEqual(drowsiness_score(row(perclos=0.175), CONFIGURATIONS["stable_c_v2"]), 0.225)
         self.assertAlmostEqual(drowsiness_score(row(perclos=1, eye_closure_s=10, long_blinks=10, yawn_count=10)), 1.0)
         self.assertEqual(drowsiness_score(row()), 0.0)
+
+    def test_perclos_thresholds_follow_literature(self):
+        # Wierwille et al. 1994: PERCLOS >= 0.15 drowsy, 0.075-0.15 questionable.
+        for perclos, state in ((0.07, "NORMAL"), (0.075, "WARNING"), (0.149, "WARNING"), (0.15, "DROWSY")):
+            with self.subTest(perclos=perclos):
+                engine = DecisionEngine(CONFIGURATIONS["threshold_a"])
+                self.assertEqual(engine.step(row(perclos=perclos))["driver_state"], state)
+        self.assertEqual(drowsiness_score(row(perclos=0.075)), 0.0)
+        self.assertAlmostEqual(drowsiness_score(row(perclos=0.15)), 0.45)
+
+    def test_yawning_alone_cannot_raise_c(self):
+        # Yawns are an early, confound-prone cue (talking, contagion): weight 0.15
+        # stays below even the WARNING entry score.
+        engine = DecisionEngine()
+        for t in range(0, 300):
+            result = engine.step(row(t * 0.1, yawn_count=10))
+        self.assertEqual(result["driver_state"], "NORMAL")
+
+    def test_score_ranges_are_validated(self):
+        for ranges in (((0.15, 0.075), (0.4, 2.0), (1.0, 6.0), (0.0, 3.0)),
+                       ((0.075, 0.15), (0.4, 2.0)), [(0.075, 0.15)] * 4):
+            with self.subTest(ranges=ranges), self.assertRaises(ValueError):
+                Config(score_ranges=ranges)
 
     def test_alternatives_keep_thresholds(self):
         a = DecisionEngine(CONFIGURATIONS["threshold_a"])
@@ -221,7 +246,7 @@ class EngineTests(unittest.TestCase):
 
     def test_legacy_adapter_has_exact_fields_and_quality(self):
         engine = DecisionEngine(CONFIGURATIONS["threshold_a"])
-        result = engine.step(row(perclos=0.15, validity_score=0.75))
+        result = engine.step(row(perclos=0.12, validity_score=0.75))
         self.assertEqual(to_legacy_sg6(result), {"driver_state": "WARNING", "alert": True, "confidence": 0.75})
         with self.assertRaises(ValueError):
             to_legacy_sg6(engine.tick(1))

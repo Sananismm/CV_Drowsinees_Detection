@@ -32,8 +32,12 @@ FPS = 30            # simulated camera frame rate
 OUT_EVERY = 3       # write one row every 3 frames = 10 rows per second
 
 
-def make_drive(duration, d_points, seed, microsleeps=(), talking=(), glare=()):
-    """d_points: [(time, d), ...] drowsiness profile. talking/glare: [(start, end), ...]"""
+def make_drive(duration, d_points, seed, microsleeps=(), talking=(), glare=(), perclos_window_s=30):
+    """d_points: [(time, d), ...] drowsiness profile. talking/glare: [(start, end), ...]
+
+    perclos_window_s defaults to the Week 5 value (30 s) so the committed drives
+    regenerate unchanged; the midterm SG4-aligned drives pass 60 s.
+    """
     rng = np.random.default_rng(seed)
     n = int(duration * FPS)
     t = np.arange(n) / FPS
@@ -118,7 +122,7 @@ def make_drive(duration, d_points, seed, microsleeps=(), talking=(), glare=()):
         run = run + 1 / FPS if seen_closed[k] else 0.0
         if k % OUT_EVERY:
             continue
-        lo = max(0, k - 30 * FPS)
+        lo = max(0, k - perclos_window_s * FPS)
         valid = face_ok[lo:k + 1].sum()
         rows.append({
             "time_s": round(t[k], 2),

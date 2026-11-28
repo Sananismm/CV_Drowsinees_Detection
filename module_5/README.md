@@ -61,6 +61,10 @@ Where each item of the post-midterm advisory lives:
 B had the highest sample accuracy (75.2%) but missed one of the two drowsy
 episodes, which is the failure that matters for a driver, so it was not selected.
 
+The thresholds of both C and A are anchored to drowsiness physiology
+(PERCLOS 0.075 / 0.15, long blinks ≥ 0.5 s, microsleep override 1.5 s, yawning
+never enough on its own). Reasons and sources: [midterm/DECISION_RATIONALE.md](midterm/DECISION_RATIONALE.md).
+
 ### AI-generated and open-source code
 
 - **AI tools:** ChatGPT (OpenAI) and Claude (Anthropic) were used for code assistance. All AI-assisted code was reviewed, run and tested by the subgroup members. The table in [SOURCE_ATTRIBUTION.md](midterm/SOURCE_ATTRIBUTION.md#ai-tools-used) lists which files each tool helped with.

@@ -16,7 +16,7 @@
     ],
     "landmark_count": 478,
     "detection_confidence": null,
-    "inference_ms": 13.349100016057491
+    "inference_ms": 87.29032899998401
   },
   "sg2": {
     "schema_version": "sg2.sg4.v2",
@@ -108,6 +108,6 @@
     "reason": "evidence supports current state",
     "transition": false,
     "alert_event": false,
-    "config_id": "midterm_c_v2"
+    "config_id": "midterm_c_v3"
   }
 }
