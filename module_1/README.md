@@ -26,6 +26,37 @@ Important current state:
 - The detector, runtime validator, JSON Schema and tracked fixtures now implement the same V1 field set.
 - The local automated suite passed 60 tests on 2026-10-27, including live-preview, evaluator input validation and pooled-summary checks. Check the current branch's CI status after any later change.
 
+## Video dataset: NITYMED
+
+The driver videos used in the SG-1 experiments come from **NITYMED (Night-Time Yawning–Microsleep–Eyeblink–Driver Distraction)**.
+
+- **Original source and access instructions:** [ESDA Lab NITYMED dataset page](https://datasets.esdalab.ece.uop.gr/). Use **Access Dataset** and select the **FULL** files to match our 1920 × 1080 inputs.
+- **Alternative access:** [NITYMED on Kaggle, published by Nikos Petrellis](https://www.kaggle.com/datasets/nikospetrellis/nitymed). Check the downloaded resolution and file hashes before treating another copy as the same input.
+- **Local provenance check:** the retained download metadata for `P10427801_na.mp4` and `P1043061_na.mp4` identifies the official `datasets.esdalab.ece.uop.gr` download service as their source.
+
+### Exact SG-1 evaluation subset
+
+We processed the following five MP4 clips at **1920 × 1080, 25 FPS**, totalling **2,932 frames** (approximately 117.3 seconds):
+
+| Video | Frames |
+|---|---:|
+| `P10427801_na.mp4` | 600 |
+| `P1043061_na.mp4` | 720 |
+| `P1043079_na.mp4` | 577 |
+| `P1043080_na.mp4` | 560 |
+| `P1043128_na.mp4` | 475 |
+
+The [input manifest](results/midterm_real_20261027/input_manifest.csv) records the exact file hashes, dimensions and frame counts. The [complete-video report](docs/MIDTERM_REAL_VIDEO_RESULTS.md) describes the comparison procedure. These clips are a small subset of NITYMED, not the full dataset.
+
+### Credibility and appropriate interpretation
+
+NITYMED has identifiable academic provenance: the original dataset page is hosted on the University of the Peloponnese's ESDA Lab domain and names researcher Nikos Petrellis. Independent published driver-monitoring studies use it, including [Florez et al., Applied Sciences (2023)](https://www.mdpi.com/2076-3417/13/13/7849) and [Florez et al., Sensors (2024)](https://www.mdpi.com/1424-8220/24/19/6261). Its in-car nighttime footage is relevant to our intended operating conditions. This supports its use for an academic prototype and preliminary comparison.
+
+Dataset credibility does not establish our model's accuracy. Our five clips cover limited conditions, neighbouring frames are correlated, and the experiment does not establish generalization to new drivers, daytime scenes, cameras or deployment hardware. Our SG-1 copy has no independently verified landmark-point ground truth. The existing 20 face-box references are AI-assisted estimates awaiting independent human review. Face-return coverage and FPS therefore establish observed availability and speed; they do not validate landmark accuracy or drowsiness classification.
+
+The original dataset page lists Creative Commons Attribution and requests citation of the associated research. Follow its current attribution and access terms when using the data, and verify redistribution terms before republishing footage. Cite the dataset and the selected research directly in the report rather than treating a Kaggle mirror as the original source.
+
+
 ## Headline results
 
 | Configuration | Coverage | Mean inference | End-to-end desktop FPS | 20-frame box F1 |
