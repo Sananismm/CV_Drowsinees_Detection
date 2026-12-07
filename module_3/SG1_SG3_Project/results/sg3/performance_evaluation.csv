@@ -1,0 +1,3 @@
+Method,Observed Yawns,Detected Yawns,True Positives,False Positives,False Negatives,Precision (%),Recall (%),F1-Score (%)
+A,17,15,15,0,2,100.0,88.24,93.75
+B,17,15,15,0,2,100.0,88.24,93.75

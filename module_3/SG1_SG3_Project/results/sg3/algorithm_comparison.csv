@@ -1,0 +1,6 @@
+Video,Frames,Valid_Face_Frames,Method_A_Yawns,Method_B_Yawns,Method_A_Latency_ms,Method_B_Latency_ms,Combined_Processing_FPS,Method_A_Event_Times,Method_B_Event_Times
+driver_sample_01.mp4,720,720,2,2,1.3647,1.326,59.91,"[18.4, 23.92]","[18.4, 23.92]"
+driver_sample_02.mp4,577,576,3,3,1.3778,1.3446,60.72,"[3.92, 11.96, 18.12]","[3.92, 11.96, 18.12]"
+driver_sample_03.mp4,560,560,3,3,1.52,1.4684,56.71,"[5.12, 12.04, 19.04]","[5.12, 12.04, 19.04]"
+driver_sample_04.mp4,475,475,3,3,1.4688,1.438,58.21,"[2.0, 8.68, 15.88]","[2.0, 8.68, 15.8]"
+driver_sample_05.mp4,600,600,4,4,1.5241,1.4773,56.96,"[2.04, 8.48, 16.0, 22.08]","[2.04, 8.48, 16.0, 22.08]"
