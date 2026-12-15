@@ -2,6 +2,8 @@
 
 Prototype quick start: `./scripts/setup_jetson.sh` then `./scripts/run_driveguard.sh`. For a clearly labeled synthetic replay use `./scripts/run_demo.sh drowsy`. See the [user manual](docs/USER_MANUAL.md), [architecture](docs/FINAL_ARCHITECTURE.md), and [known limitations](docs/KNOWN_LIMITATIONS.md).
 
+![DriveGuard simulation dashboard, showing synthetic data](docs/assets/driveguard-simulation.png)
+
 # Driver Drowsiness Monitoring System
 
 CS-477 Computer Vision  
