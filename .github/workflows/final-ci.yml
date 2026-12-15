@@ -18,13 +18,14 @@ jobs:
       - name: Install Qt runtime libraries
         run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0
       - name: Install test dependencies
-        run: python -m pip install 'pip==26.3.1' 'setuptools==84.2.1' && python -m pip install 'numpy==1.26.4' 'opencv-contrib-python==4.10.0.84' 'mediapipe==0.10.18' 'PyYAML==6.0.2' 'jsonschema==4.23.0' 'pytest==9.2.0' 'PySide6-Essentials==6.8.0.2'
+        run: python -m pip install 'pip==26.3.1' 'setuptools==84.2.1' && python -m pip install 'numpy==1.26.4' 'opencv-contrib-python==4.10.0.84' 'mediapipe==0.10.18' 'PyYAML==6.0.2' 'jsonschema==4.23.0' 'pytest==9.2.0' 'PySide6-Essentials==6.8.0.2' 'ruff==0.17.7'
       - name: Syntax and regression
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
           python module_1/scripts/download_model.py
           python -m compileall -q app module_5/midterm
+          ruff check app scripts/stability_jetson.py scripts/benchmark_jetson.py --select E9,F63,F7,F82
           python -m unittest discover -s module_5/midterm/tests -q
           python -m pytest module_1/tests module_4/tests tests -q --junitxml=test-results.xml
       - name: Deterministic face loss replay
