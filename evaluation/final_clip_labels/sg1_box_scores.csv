@@ -1,0 +1,4 @@
+config_name,annotated_frames,true_positive,false_positive,false_negative,iou_threshold,precision,recall,f1
+baseline,26,25,0,0,0.5,1.0,1.0,1.0
+lower_threshold,26,25,0,0,0.5,1.0,1.0,1.0
+lower_resolution,26,25,0,0,0.5,1.0,1.0,1.0
