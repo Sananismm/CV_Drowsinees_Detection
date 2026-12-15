@@ -15,8 +15,9 @@ class CaptureUnavailable(Exception):
 
 
 class Runtime:
-    def __init__(self, source=0, model=None):
+    def __init__(self, source=0, model=None, *, width=640, height=480):
         self.source = source
+        self.width, self.height = width, height
         self.model = Path(model or ROOT / 'module_1/models/face_landmarker.task')
         self.stop_event = threading.Event()
         self.lock = threading.Lock()
@@ -55,8 +56,8 @@ class Runtime:
                 if not capture.isOpened():
                     raise CaptureUnavailable('Cannot open camera; retrying' if live else 'Cannot open video')
                 if live:
-                    capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-                    capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+                    capture.set(cv2.CAP_PROP_FRAME_WIDTH, self.width)
+                    capture.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
                 fps = capture.get(cv2.CAP_PROP_FPS)
                 if not live and fps <= 0:
                     raise RuntimeError('Video FPS unavailable; cannot establish timestamps')

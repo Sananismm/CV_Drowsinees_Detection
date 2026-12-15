@@ -24,7 +24,7 @@ def test_history_dialog_filters_real_events(tmp_path, monkeypatch):
 def test_stale_result_is_not_displayed_as_normal(monkeypatch):
     app = QApplication.instance() or QApplication([])
     class FakeRuntime:
-        def __init__(self, source): self.worker = None; self.history_error = None
+        def __init__(self, source, **kwargs): self.worker = None; self.history_error = None
         def start(self): pass
         def stop(self): return True
         def snapshot(self): return None, None, {'status': 'STALE'}
@@ -33,4 +33,25 @@ def test_stale_result_is_not_displayed_as_normal(monkeypatch):
     window.refresh()
     assert window.state.text() == 'UNAVAILABLE'
     assert window.system.text() == 'STALE DATA'
+    window.close()
+
+
+def test_settings_dialog_and_source_change(monkeypatch):
+    app = QApplication.instance() or QApplication([])
+    settings = gui.Settings(camera=2, width=1280, height=720, mesh=True)
+    dialog = gui.SettingsDialog(settings)
+    assert dialog.values() == settings
+    dialog.close()
+    class FakeRuntime:
+        def __init__(self, source, **kwargs): self.worker = None; self.history_error = None
+        def start(self): pass
+        def stop(self): return True
+        def snapshot(self): return None, 'Initializing', {'status': 'STALE'}
+    monkeypatch.setattr(gui, 'Runtime', FakeRuntime)
+    monkeypatch.setattr(gui, 'load_settings', lambda: settings)
+    window = gui.Window(0)
+    window.change_source('/tmp/video.mp4')
+    assert window.video_title.text() == 'RECORDED VIDEO'
+    window.use_camera()
+    assert window.source == 2 and window.video_title.text() == 'LIVE CAMERA'
     window.close()

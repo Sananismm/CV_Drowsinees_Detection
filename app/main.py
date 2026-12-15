@@ -4,11 +4,12 @@ import sys
 import time
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import (QApplication, QDialog, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton, QSpinBox, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 from .runtime import Runtime
 from .demo_runtime import DemoRuntime
 from .services.history import History
 from .services.diagnostics import snapshot as diagnostics_snapshot
+from .services.settings import Settings, load as load_settings, save as save_settings
 
 STYLE = '''
 QWidget { background: #0b1320; color: #e7eef7; font-family: "DejaVu Sans"; font-size: 14px; }
@@ -86,12 +87,35 @@ class HistoryDialog(QDialog):
         except Exception as exc: QMessageBox.warning(self, 'Export failed', str(exc))
 
 
+class SettingsDialog(QDialog):
+    def __init__(self, current, parent=None):
+        super().__init__(parent); self.setWindowTitle('Camera settings')
+        layout = QFormLayout(self)
+        self.camera = QSpinBox(); self.camera.setRange(0, 20); self.camera.setValue(current.camera)
+        self.resolution = QComboBox(); self.resolution.addItems(['640 × 480', '1280 × 720', '1920 × 1080'])
+        self.resolution.setCurrentIndex([(640, 480), (1280, 720), (1920, 1080)].index((current.width, current.height)))
+        self.mesh = QCheckBox('Show facial landmarks'); self.mesh.setChecked(current.mesh)
+        layout.addRow('Camera index', self.camera); layout.addRow('Requested resolution', self.resolution); layout.addRow('', self.mesh)
+        note = QLabel('The camera may negotiate a different resolution. Changes restart the current session.')
+        note.setWordWrap(True); layout.addRow(note)
+        buttons = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
+        buttons.accepted.connect(self.accept); buttons.rejected.connect(self.reject); layout.addRow(buttons)
+
+    def values(self):
+        width, height = [(640, 480), (1280, 720), (1920, 1080)][self.resolution.currentIndex()]
+        return Settings(self.camera.value(), width, height, self.mesh.isChecked())
+
+
 class Window(QMainWindow):
     def __init__(self, source=0):
         super().__init__()
         self.setWindowTitle('DriveGuard — Intelligent Driver Monitoring System')
         self.resize(1280, 720)
         self.source = source
+        self.settings_error = None
+        try: self.settings = load_settings()
+        except (OSError, ValueError, TypeError) as exc:
+            self.settings = Settings(); self.settings_error = str(exc)
         self.runtime = self.make_runtime()
         self.stopped = False
         self.last_frame_id = None
@@ -110,10 +134,15 @@ class Window(QMainWindow):
         history = QPushButton('Events'); history.clicked.connect(self.show_history); header.addWidget(history)
         diagnostics = QPushButton('Diagnostics'); diagnostics.clicked.connect(self.show_diagnostics); header.addWidget(diagnostics)
         fullscreen = QPushButton('Fullscreen'); fullscreen.clicked.connect(self.toggle_fullscreen); header.addWidget(fullscreen)
+        controls = QHBoxLayout(); outer.addLayout(controls)
+        options = QPushButton('Camera settings'); options.clicked.connect(self.show_settings); controls.addWidget(options)
+        choose = QPushButton('Open video'); choose.clicked.connect(self.open_video); controls.addWidget(choose)
+        camera = QPushButton('Use camera'); camera.clicked.connect(self.use_camera); controls.addWidget(camera)
+        controls.addStretch()
         main = QHBoxLayout(); outer.addLayout(main, 1)
         video_card = QFrame(); video_card.setObjectName('card'); video_layout = QVBoxLayout(video_card)
-        video_title = QLabel('SIMULATION — NO CAMERA' if isinstance(source, tuple) else ('LIVE CAMERA' if isinstance(source, int) else 'RECORDED VIDEO')); video_title.setObjectName('caption'); video_layout.addWidget(video_title)
-        self.video = QLabel('Initializing camera and vision pipeline…'); self.video.setAlignment(Qt.AlignCenter); self.video.setMinimumSize(600, 350); video_layout.addWidget(self.video, 1)
+        self.video_title = QLabel(); self.video_title.setObjectName('caption'); video_layout.addWidget(self.video_title); self.update_source_label()
+        self.video = QLabel('Initializing camera and vision pipeline…'); self.video.setAlignment(Qt.AlignCenter); self.video.setMinimumSize(600, 300); video_layout.addWidget(self.video, 1)
         main.addWidget(video_card, 3)
         side = QVBoxLayout(); main.addLayout(side, 1)
         state_box, self.state = card('Driver status'); self.state.setObjectName('state'); side.addWidget(state_box)
@@ -121,15 +150,46 @@ class Window(QMainWindow):
         self.cards = {}
         for name in ('Evidence score', 'Face / eyes', 'Closure duration', 'Inference / FPS'):
             box, value = card(name); side.addWidget(box); self.cards[name] = value
+            if name == 'Face / eyes': value.setStyleSheet('font-size: 17px;')
         grid = QGridLayout(); outer.addLayout(grid)
         for i, name in enumerate(('Left EAR', 'Right EAR', 'Mouth ratio', 'Closed-eye fraction', 'Long blinks', 'Yawns')):
             box, value = card(name); self.cards[name] = value; grid.addWidget(box, 0, i)
-        footer = QLabel('SIMULATION — synthetic data, no camera or GPIO' if isinstance(source, tuple) else 'CPU MediaPipe • Values are engineering observations, not medical measurements • GPIO unavailable'); footer.setObjectName('caption'); outer.addWidget(footer)
+        self.footer = QLabel(); self.footer.setObjectName('caption'); outer.addWidget(self.footer); self.update_source_label()
         self.timer = QTimer(self); self.timer.timeout.connect(self.refresh); self.timer.start(100)
         self.runtime.start()
 
     def make_runtime(self):
-        return DemoRuntime(self.source[1]) if isinstance(self.source, tuple) else Runtime(self.source)
+        return DemoRuntime(self.source[1]) if isinstance(self.source, tuple) else Runtime(self.source, width=self.settings.width, height=self.settings.height)
+
+    def update_source_label(self):
+        self.video_title.setText('SIMULATION — NO CAMERA' if isinstance(self.source, tuple) else ('LIVE CAMERA' if isinstance(self.source, int) else 'RECORDED VIDEO'))
+        if hasattr(self, 'footer'):
+            self.footer.setText('SIMULATION — synthetic data, no camera or GPIO' if isinstance(self.source, tuple) else 'CPU MediaPipe • Values are engineering observations, not medical measurements • GPIO unavailable')
+
+    def change_source(self, source):
+        self.stop_monitoring()
+        if self.runtime.worker and self.runtime.worker.is_alive():
+            self.status.setText('Cannot change source while the previous worker is stopping'); return
+        self.source = source
+        self.update_source_label()
+        self.start_monitoring()
+
+    def open_video(self):
+        path, _ = QFileDialog.getOpenFileName(self, 'Open recorded video', '', 'Video files (*.mp4 *.avi *.mov *.mkv);;All files (*)')
+        if path: self.change_source(path)
+
+    def use_camera(self):
+        self.change_source(self.settings.camera)
+
+    def show_settings(self):
+        dialog = SettingsDialog(self.settings, self)
+        if dialog.exec() != QDialog.Accepted: return
+        settings = dialog.values()
+        try: save_settings(settings)
+        except (OSError, ValueError) as exc:
+            QMessageBox.warning(self, 'Settings not saved', str(exc)); return
+        self.settings = settings; self.settings_error = None
+        self.change_source(settings.camera if isinstance(self.source, int) else self.source)
 
     def show_diagnostics(self):
         import json
@@ -182,7 +242,7 @@ class Window(QMainWindow):
             return
         if not result:
             return
-        self.system.setText('SIMULATION' if isinstance(self.source, tuple) else ('HISTORY ERROR' if self.runtime.history_error else 'MONITORING'))
+        self.system.setText('SIMULATION' if isinstance(self.source, tuple) else ('SETTINGS ERROR' if self.settings_error else ('HISTORY ERROR' if self.runtime.history_error else 'MONITORING')))
         face, eye, mouth = result['face'], result['eye'], result['mouth']
         decision, temporal = result['decision'], result['temporal'] or {}
         if decision and decision['status'] == 'OK':
@@ -202,6 +262,10 @@ class Window(QMainWindow):
         if face['frame_id'] != self.last_frame_id:
             frame = result['frame'].copy(); box = face.get('face_bbox_xyxy')
             if box: cv2.rectangle(frame, tuple(box[:2]), tuple(box[2:]), (130, 220, 100), 2)
+            if self.settings.mesh and face.get('landmarks_xy_normalized'):
+                h, w = frame.shape[:2]
+                for x, y in face['landmarks_xy_normalized']:
+                    cv2.circle(frame, (int(x * w), int(y * h)), 1, (80, 220, 160), -1)
             rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB); h, w, _ = rgb.shape
             image = QImage(rgb.data, w, h, rgb.strides[0], QImage.Format_RGB888).copy()
             self.video.setPixmap(QPixmap.fromImage(image).scaled(self.video.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation))
@@ -216,9 +280,11 @@ class Window(QMainWindow):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group(); group.add_argument('--camera', type=int, default=0); group.add_argument('--video'); group.add_argument('--demo', choices=('alert', 'drowsy', 'face_lost', 'noisy', 'yawns_nods'))
+    group = parser.add_mutually_exclusive_group(); group.add_argument('--camera', type=int); group.add_argument('--video'); group.add_argument('--demo', choices=('alert', 'drowsy', 'face_lost', 'noisy', 'yawns_nods'))
     args = parser.parse_args(); app = QApplication(sys.argv)
-    source = ('demo', args.demo) if args.demo else (args.video if args.video else args.camera)
+    try: default_camera = load_settings().camera
+    except (OSError, ValueError, TypeError): default_camera = 0
+    source = ('demo', args.demo) if args.demo else (args.video if args.video else (args.camera if args.camera is not None else default_camera))
     window = Window(source); window.show()
     return app.exec()
 
