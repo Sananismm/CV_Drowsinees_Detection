@@ -1,4 +1,4 @@
-# ARM64 / Python 3.10 working candidate; full clean installation remains unverified.
+# ARM64 / Python 3.10 candidate; direct dependencies pinned, transitive packages not locked.
 numpy==1.26.4
 opencv-contrib-python==4.10.0.84
 mediapipe==0.10.18
@@ -7,4 +7,6 @@ jaxlib==0.4.35
 PyYAML==6.0.2
 jsonschema==4.23.0
 PySide6-Essentials==6.8.0.2
-pytest==8.3.5
+pytest==9.2.0
+pip==26.3.1
+setuptools==84.2.1

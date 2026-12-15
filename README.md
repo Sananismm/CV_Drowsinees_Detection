@@ -1,5 +1,7 @@
 > **DriveGuard prototype work in progress:** The development branch contains a preliminary PySide dashboard and Jetson camera integration. It is not a certified automotive safety product or a completed release. GPIO alerts, recovery, analytics and other acceptance gates remain open. See [release progress](FINAL_RELEASE_PROGRESS.md), [test report](docs/FINAL_TEST_REPORT.md), and [audit](docs/FINAL_SYSTEM_AUDIT.md). The existing subgroup documentation below remains the source for their historical work.
 
+Prototype quick start: `./scripts/setup_jetson.sh` then `./scripts/run_driveguard.sh`. For a clearly labeled synthetic replay use `./scripts/run_demo.sh drowsy`. See the [user manual](docs/USER_MANUAL.md), [architecture](docs/FINAL_ARCHITECTURE.md), and [known limitations](docs/KNOWN_LIMITATIONS.md).
+
 # Driver Drowsiness Monitoring System
 
 CS-477 Computer Vision  

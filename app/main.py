@@ -4,8 +4,11 @@ import sys
 import time
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import QApplication, QFrame, QGridLayout, QHBoxLayout, QLabel, QMainWindow, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (QApplication, QDialog, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 from .runtime import Runtime
+from .demo_runtime import DemoRuntime
+from .services.history import History
+from .services.diagnostics import snapshot as diagnostics_snapshot
 
 STYLE = '''
 QWidget { background: #0b1320; color: #e7eef7; font-family: "DejaVu Sans"; font-size: 14px; }
@@ -31,13 +34,65 @@ def fmt(value, digits=3):
     return 'N/A' if value is None else f'{value:.{digits}f}'
 
 
+class HistoryDialog(QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle('DriveGuard — Event history')
+        self.resize(1000, 560)
+        layout = QVBoxLayout(self)
+        note = QLabel('Transition history only. No video, images, or landmark histories are stored.')
+        note.setWordWrap(True); layout.addWidget(note)
+        row = QHBoxLayout(); layout.addLayout(row)
+        self.search = QLineEdit(); self.search.setPlaceholderText('Filter visible events'); row.addWidget(self.search)
+        self.summary = QLabel(); row.addWidget(self.summary)
+        self.table = QTableWidget(0, 6); self.table.setHorizontalHeaderLabels(['Time', 'Session', 'State', 'Status', 'Score', 'Reason'])
+        self.table.setSortingEnabled(True); layout.addWidget(self.table)
+        buttons = QHBoxLayout(); layout.addLayout(buttons)
+        for label, format in [('Export CSV', 'csv'), ('Export JSON', 'json')]:
+            button = QPushButton(label); button.clicked.connect(lambda checked=False, f=format: self.export(f)); buttons.addWidget(button)
+        refresh = QPushButton('Refresh'); refresh.clicked.connect(self.load); buttons.addWidget(refresh)
+        self.search.textChanged.connect(self.filter_rows)
+        self.load()
+
+    def load(self):
+        try:
+            history = History()
+            try: self.records = history.events()
+            finally: history.close()
+        except Exception as exc:
+            QMessageBox.warning(self, 'History unavailable', str(exc)); return
+        self.table.setSortingEnabled(False); self.table.setRowCount(len(self.records))
+        for i, record in enumerate(self.records):
+            vals = [time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(record['wall_time'])), record['session_id'][:8], record['state'] or 'N/A', record['status'], fmt(record['score']), record['reason'] or '']
+            for j, val in enumerate(vals): self.table.setItem(i, j, QTableWidgetItem(val))
+        self.table.setSortingEnabled(True); self.table.resizeColumnsToContents()
+        warnings = sum(r['status'] == 'OK' and r['state'] == 'WARNING' for r in self.records)
+        drowsy = sum(r['status'] == 'OK' and r['state'] == 'DROWSY' for r in self.records)
+        self.summary.setText(f'{len(self.records)} events · {warnings} warning · {drowsy} drowsy')
+        self.filter_rows(self.search.text())
+
+    def filter_rows(self, query):
+        query = query.casefold()
+        for i in range(self.table.rowCount()):
+            self.table.setRowHidden(i, bool(query) and not any(query in (self.table.item(i, j).text().casefold() if self.table.item(i, j) else '') for j in range(self.table.columnCount())))
+
+    def export(self, format):
+        path, _ = QFileDialog.getSaveFileName(self, 'Export event history', 'driveguard-events.' + format, format.upper() + ' (*.' + format + ')')
+        if not path: return
+        try:
+            history = History()
+            try: history.export(path, format)
+            finally: history.close()
+        except Exception as exc: QMessageBox.warning(self, 'Export failed', str(exc))
+
+
 class Window(QMainWindow):
     def __init__(self, source=0):
         super().__init__()
         self.setWindowTitle('DriveGuard — Intelligent Driver Monitoring System')
         self.resize(1280, 720)
         self.source = source
-        self.runtime = Runtime(source)
+        self.runtime = self.make_runtime()
         self.stopped = False
         self.last_frame_id = None
         self.setStyleSheet(STYLE)
@@ -52,24 +107,37 @@ class Window(QMainWindow):
         self.start_button = QPushButton('Start'); self.start_button.clicked.connect(self.start_monitoring); header.addWidget(self.start_button)
         self.stop_button = QPushButton('Stop'); self.stop_button.clicked.connect(self.stop_monitoring); header.addWidget(self.stop_button)
         reset = QPushButton('Reset session'); reset.clicked.connect(self.reset_session); header.addWidget(reset)
+        history = QPushButton('Events'); history.clicked.connect(self.show_history); header.addWidget(history)
+        diagnostics = QPushButton('Diagnostics'); diagnostics.clicked.connect(self.show_diagnostics); header.addWidget(diagnostics)
         fullscreen = QPushButton('Fullscreen'); fullscreen.clicked.connect(self.toggle_fullscreen); header.addWidget(fullscreen)
         main = QHBoxLayout(); outer.addLayout(main, 1)
         video_card = QFrame(); video_card.setObjectName('card'); video_layout = QVBoxLayout(video_card)
-        video_title = QLabel('LIVE MONITOR'); video_title.setObjectName('caption'); video_layout.addWidget(video_title)
+        video_title = QLabel('SIMULATION — NO CAMERA' if isinstance(source, tuple) else ('LIVE CAMERA' if isinstance(source, int) else 'RECORDED VIDEO')); video_title.setObjectName('caption'); video_layout.addWidget(video_title)
         self.video = QLabel('Initializing camera and vision pipeline…'); self.video.setAlignment(Qt.AlignCenter); self.video.setMinimumSize(600, 350); video_layout.addWidget(self.video, 1)
         main.addWidget(video_card, 3)
         side = QVBoxLayout(); main.addLayout(side, 1)
         state_box, self.state = card('Driver status'); self.state.setObjectName('state'); side.addWidget(state_box)
         self.status = QLabel('WAITING FOR OBSERVATION'); self.status.setWordWrap(True); self.status.setObjectName('caption'); state_box.layout().addWidget(self.status)
         self.cards = {}
-        for name in ('Evidence score', 'Face / eyes', 'Closure duration', 'Inference'):
+        for name in ('Evidence score', 'Face / eyes', 'Closure duration', 'Inference / FPS'):
             box, value = card(name); side.addWidget(box); self.cards[name] = value
         grid = QGridLayout(); outer.addLayout(grid)
         for i, name in enumerate(('Left EAR', 'Right EAR', 'Mouth ratio', 'Closed-eye fraction', 'Long blinks', 'Yawns')):
             box, value = card(name); self.cards[name] = value; grid.addWidget(box, 0, i)
-        footer = QLabel('CPU MediaPipe • Values are engineering observations, not medical measurements • GPIO unavailable'); footer.setObjectName('caption'); outer.addWidget(footer)
+        footer = QLabel('SIMULATION — synthetic data, no camera or GPIO' if isinstance(source, tuple) else 'CPU MediaPipe • Values are engineering observations, not medical measurements • GPIO unavailable'); footer.setObjectName('caption'); outer.addWidget(footer)
         self.timer = QTimer(self); self.timer.timeout.connect(self.refresh); self.timer.start(100)
         self.runtime.start()
+
+    def make_runtime(self):
+        return DemoRuntime(self.source[1]) if isinstance(self.source, tuple) else Runtime(self.source)
+
+    def show_diagnostics(self):
+        import json
+        info = diagnostics_snapshot()
+        QMessageBox.information(self, 'Hardware diagnostics', json.dumps(info, indent=2))
+
+    def show_history(self):
+        HistoryDialog(self).exec()
 
     def start_monitoring(self):
         if not self.stopped:
@@ -77,7 +145,7 @@ class Window(QMainWindow):
         if self.runtime.worker and self.runtime.worker.is_alive():
             self.status.setText('Previous capture worker is still stopping')
             return
-        self.runtime = Runtime(self.source)
+        self.runtime = self.make_runtime()
         self.last_frame_id = None
         self.stopped = False
         self.runtime.start()
@@ -108,11 +176,13 @@ class Window(QMainWindow):
             self.state.setText('UNAVAILABLE'); self.state.setStyleSheet('color: #ff9b72')
             self.status.setText(fault or 'No recent decision received')
             for value in self.cards.values(): value.setText('N/A')
-            if fault: self.video.setText('Source unavailable\n' + fault)
+            self.video.clear()
+            self.video.setText('Source unavailable\n' + fault if fault else 'Waiting for a fresh observation')
+            self.last_frame_id = None
             return
         if not result:
             return
-        self.system.setText('MONITORING')
+        self.system.setText('SIMULATION' if isinstance(self.source, tuple) else ('HISTORY ERROR' if self.runtime.history_error else 'MONITORING'))
         face, eye, mouth = result['face'], result['eye'], result['mouth']
         decision, temporal = result['decision'], result['temporal'] or {}
         if decision and decision['status'] == 'OK':
@@ -126,9 +196,9 @@ class Window(QMainWindow):
             self.cards['Evidence score'].setText('N/A')
         self.cards['Face / eyes'].setText(f"{face['status']} / {eye['eye_state']}")
         self.cards['Closure duration'].setText(fmt(eye.get('closure_duration_sec'), 2) + ' s' if eye.get('closure_duration_sec') is not None else 'N/A')
-        self.cards['Inference'].setText(fmt(face['inference_ms'], 1) + ' ms')
+        self.cards['Inference / FPS'].setText('N/A' if face['inference_ms'] is None else fmt(face['inference_ms'], 1) + ' ms / ' + fmt(result.get('processed_fps'), 1) + ' fps')
         for key, val in [('Left EAR',eye.get('left_ear')),('Right EAR',eye.get('right_ear')),('Mouth ratio',mouth.get('mar')),('Closed-eye fraction',temporal.get('perclos')),('Long blinks',temporal.get('long_blinks')),('Yawns',temporal.get('yawn_count'))]:
-            self.cards[key].setText(fmt(val))
+            self.cards[key].setText(str(val) if val is not None and key in ('Long blinks', 'Yawns') else fmt(val))
         if face['frame_id'] != self.last_frame_id:
             frame = result['frame'].copy(); box = face.get('face_bbox_xyxy')
             if box: cv2.rectangle(frame, tuple(box[:2]), tuple(box[2:]), (130, 220, 100), 2)
@@ -146,9 +216,10 @@ class Window(QMainWindow):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group(); group.add_argument('--camera', type=int, default=0); group.add_argument('--video')
+    group = parser.add_mutually_exclusive_group(); group.add_argument('--camera', type=int, default=0); group.add_argument('--video'); group.add_argument('--demo', choices=('alert', 'drowsy', 'face_lost', 'noisy', 'yawns_nods'))
     args = parser.parse_args(); app = QApplication(sys.argv)
-    window = Window(args.video if args.video else args.camera); window.show()
+    source = ('demo', args.demo) if args.demo else (args.video if args.video else args.camera)
+    window = Window(source); window.show()
     return app.exec()
 
 

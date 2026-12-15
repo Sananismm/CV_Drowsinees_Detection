@@ -1,0 +1,10 @@
+# Known limitations
+
+- Academic prototype, not a certified safety product; no independent real-world accuracy evaluation.
+- No physical GPIO, LED, buzzer, alert delivery or safe pin state is implemented or verified. SG6 owner acceptance remains open.
+- Camera reconnection and stale display have automated simulation tests, but a physical unplug/reconnect test and a blocked-driver shutdown test remain open.
+- History contains transitions, not complete time-series analytics; independent watchdog stalls are not yet written to history. Charts, full analytics, settings persistence and video playback controls are not implemented.
+- GUI demo runs deterministic synthetic SG4 cues; it is not camera or accuracy evidence. Source-video playback has no seek/pause controls.
+- SG3 thresholds, SG4 availability bridge and SG6 handoff need owner review. The hard-state closed-eye fraction is not independently validated P80.
+- Full SG2 PyTorch-dependent tests passed in a separate test-only environment; PyTorch is not installed as a production EAR dependency. GitHub Actions has not been verified for this branch.
+- GPU delegate, power consumption, physical alert latency and long-run operation remain unverified.
