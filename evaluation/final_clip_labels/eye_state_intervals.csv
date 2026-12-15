@@ -1,0 +1,6 @@
+video_id,start_frame,end_frame,eye_state
+driver_sample_01,0,290,OPEN
+driver_sample_01,291,295,UNKNOWN
+driver_sample_01,296,314,CLOSED
+driver_sample_01,315,324,UNKNOWN
+driver_sample_01,325,374,OPEN
