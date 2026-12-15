@@ -1,0 +1,34 @@
+name: DriveGuard prototype regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: python -m pip install 'numpy==1.26.4' 'opencv-contrib-python==4.10.0.84' 'mediapipe==0.10.18' 'PyYAML==6.0.2' 'jsonschema==4.23.0' 'pytest==8.3.5'
+      - name: Syntax and regression
+        run: |
+          python -m compileall -q app module_5/midterm
+          python -m unittest discover -s module_5/midterm/tests -q
+          python -m pytest module_4/tests tests -q --junitxml=test-results.xml
+      - name: Deterministic face loss replay
+        run: |
+          python -m module_5.midterm.demo --scenario face_lost --output /tmp/driveguard-replay
+          python embedded_6/sg5_handoff/consume.py --input /tmp/driveguard-replay/sg6_stream.jsonl --events-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: test-results.xml
+          if-no-files-found: warn
