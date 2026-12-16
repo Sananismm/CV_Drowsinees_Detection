@@ -9,7 +9,9 @@ from .runtime import Runtime
 from .demo_runtime import DemoRuntime
 from .services.history import History
 from .services.diagnostics import snapshot as diagnostics_snapshot
-from .services.settings import Settings, load as load_settings, save as save_settings
+from .services.settings import Settings, DEFAULT_PATH as SETTINGS_PATH, load as load_settings, save as save_settings
+from .eye_calibration import load_bound_calibration, save_bound_calibration
+from .calibration_wizard import CalibrationWizard
 
 STYLE = '''
 QWidget { background: #0b1320; color: #e7eef7; font-family: "DejaVu Sans"; font-size: 14px; }
@@ -112,6 +114,9 @@ class Window(QMainWindow):
         self.setWindowTitle('DriveGuard — Intelligent Driver Monitoring System')
         self.resize(1280, 720)
         self.source = source
+        self.calibration = None
+        self.calibration_context = None
+        self.calibration_path = SETTINGS_PATH.parent / 'eye_calibration.json'
         self.settings_error = None
         try: self.settings = load_settings()
         except (OSError, ValueError, TypeError) as exc:
@@ -138,6 +143,9 @@ class Window(QMainWindow):
         options = QPushButton('Camera settings'); options.clicked.connect(self.show_settings); controls.addWidget(options)
         choose = QPushButton('Open video'); choose.clicked.connect(self.open_video); controls.addWidget(choose)
         camera = QPushButton('Use camera'); camera.clicked.connect(self.use_camera); controls.addWidget(camera)
+        calibrate = QPushButton('Calibrate eyes'); calibrate.clicked.connect(self.calibrate_eyes); controls.addWidget(calibrate)
+        use_calibration = QPushButton('Use saved calibration'); use_calibration.clicked.connect(self.activate_saved_calibration); controls.addWidget(use_calibration)
+        reset_calibration = QPushButton('Reset calibration'); reset_calibration.clicked.connect(self.reset_calibration); controls.addWidget(reset_calibration)
         controls.addStretch()
         main = QHBoxLayout(); outer.addLayout(main, 1)
         video_card = QFrame(); video_card.setObjectName('card'); video_layout = QVBoxLayout(video_card)
@@ -159,17 +167,28 @@ class Window(QMainWindow):
         self.runtime.start()
 
     def make_runtime(self):
-        return DemoRuntime(self.source[1]) if isinstance(self.source, tuple) else Runtime(self.source, width=self.settings.width, height=self.settings.height)
+        if isinstance(self.source, tuple): return DemoRuntime(self.source[1])
+        kwargs = {'width':self.settings.width, 'height':self.settings.height}
+        if isinstance(self.source, int) and self.calibration is not None:
+            kwargs.update(calibration=self.calibration, calibration_frame_size=(self.calibration_context['width'], self.calibration_context['height']))
+        return Runtime(self.source, **kwargs)
 
     def update_source_label(self):
         self.video_title.setText('SIMULATION — NO CAMERA' if isinstance(self.source, tuple) else ('LIVE CAMERA' if isinstance(self.source, int) else 'RECORDED VIDEO'))
         if hasattr(self, 'footer'):
-            self.footer.setText('SIMULATION — synthetic data, no camera or GPIO' if isinstance(self.source, tuple) else 'CPU MediaPipe • Values are engineering observations, not medical measurements • GPIO unavailable')
+            if isinstance(self.source, tuple):
+                self.footer.setText('SIMULATION — synthetic data, no camera or GPIO')
+            elif self.calibration is not None and isinstance(self.source, int):
+                self.footer.setText(f'EXPERIMENTAL calibrated EAR • close {self.calibration.close_threshold:.3f} / reopen {self.calibration.reopen_threshold:.3f} • GPIO unavailable')
+            else:
+                self.footer.setText('Baseline EAR 0.150 • CPU MediaPipe • GPIO unavailable')
 
     def change_source(self, source):
         self.stop_monitoring()
         if self.runtime.worker and self.runtime.worker.is_alive():
             self.status.setText('Cannot change source while the previous worker is stopping'); return
+        if not isinstance(source, int) or (self.calibration_context and source != self.calibration_context['camera']):
+            self.calibration = None; self.calibration_context = None
         self.source = source
         self.update_source_label()
         self.start_monitoring()
@@ -188,8 +207,53 @@ class Window(QMainWindow):
         try: save_settings(settings)
         except (OSError, ValueError) as exc:
             QMessageBox.warning(self, 'Settings not saved', str(exc)); return
+        if (settings.camera,settings.width,settings.height)!=(self.settings.camera,self.settings.width,self.settings.height):
+            self.calibration = None; self.calibration_context = None
         self.settings = settings; self.settings_error = None
         self.change_source(settings.camera if isinstance(self.source, int) else self.source)
+
+    def current_calibration_context(self):
+        if self.stopped or not isinstance(self.source, int):
+            raise ValueError('Start live camera monitoring before calibrating.')
+        result, fault, stale = self.runtime.snapshot()
+        if fault or stale or not result or result['face']['status'] != 'OK':
+            raise ValueError('A fresh, visible face is required for calibration.')
+        face=result['face']
+        return {'camera':self.source, 'width':face['image_width'], 'height':face['image_height'], 'long_side':256}
+
+    def calibrate_eyes(self):
+        try: context=self.current_calibration_context()
+        except ValueError as exc:
+            QMessageBox.warning(self, 'Calibration unavailable', str(exc)); return
+        if self.calibration is not None:
+            self.calibration=None; self.calibration_context=None; self.change_source(self.source)
+        wizard=CalibrationWizard(self.runtime,context,self)
+        if wizard.exec() != QDialog.Accepted or wizard.candidate is None: return
+        try:
+            if self.current_calibration_context() != context:
+                raise ValueError('Camera or frame size changed during calibration; retry.')
+            save_bound_calibration(wizard.candidate,context,self.calibration_path)
+        except (OSError, ValueError, TypeError) as exc:
+            QMessageBox.warning(self, 'Calibration not applied', str(exc)); return
+        self.calibration=wizard.candidate; self.calibration_context=context
+        self.change_source(self.source)
+
+    def activate_saved_calibration(self):
+        try:
+            context=self.current_calibration_context()
+            calibration=load_bound_calibration(self.calibration_path,context)
+        except (OSError, ValueError, TypeError) as exc:
+            QMessageBox.warning(self, 'Saved calibration unavailable', str(exc)); return
+        self.calibration=calibration; self.calibration_context=context
+        self.change_source(self.source)
+
+    def reset_calibration(self):
+        try: self.calibration_path.unlink(missing_ok=True)
+        except OSError as exc:
+            QMessageBox.warning(self, 'Calibration could not be removed', str(exc)); return
+        self.calibration=None; self.calibration_context=None
+        if not self.stopped: self.change_source(self.source)
+        else: self.update_source_label()
 
     def show_diagnostics(self):
         import json

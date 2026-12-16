@@ -25,7 +25,7 @@ jobs:
         run: |
           python module_1/scripts/download_model.py
           python -m compileall -q app module_5/midterm
-          ruff check app scripts/stability_jetson.py scripts/benchmark_jetson.py --select E9,F63,F7,F82
+          ruff check app module_2/processor.py scripts/stability_jetson.py scripts/benchmark_jetson.py scripts/diagnose_eye_closure.py scripts/summarize_eye_diagnostic.py --select E9,F63,F7,F82
           python -m unittest discover -s module_5/midterm/tests -q
           python -m pytest module_1/tests module_4/tests tests -q --junitxml=test-results.xml
       - name: Deterministic face loss replay

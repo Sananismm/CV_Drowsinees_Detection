@@ -15,9 +15,11 @@ class CaptureUnavailable(Exception):
 
 
 class Runtime:
-    def __init__(self, source=0, model=None, *, width=640, height=480):
+    def __init__(self, source=0, model=None, *, width=640, height=480, calibration=None, calibration_frame_size=None):
         self.source = source
         self.width, self.height = width, height
+        self.calibration = calibration
+        self.calibration_frame_size = calibration_frame_size
         self.model = Path(model or ROOT / 'module_1/models/face_landmarker.task')
         self.stop_event = threading.Event()
         self.lock = threading.Lock()
@@ -61,7 +63,10 @@ class Runtime:
                 fps = capture.get(cv2.CAP_PROP_FPS)
                 if not live and fps <= 0:
                     raise RuntimeError('Video FPS unavailable; cannot establish timestamps')
-                pipeline = Pipeline(self.model, session=session_id)
+                if self.calibration is None:
+                    pipeline = Pipeline(self.model, session=session_id)
+                else:
+                    pipeline = Pipeline(self.model, session=session_id, eye_calibration=self.calibration)
                 self.session_id = session_id
                 try:
                     history = History()
@@ -82,12 +87,17 @@ class Runtime:
                     ok, frame = capture.read()
                     acquired = time.monotonic()
                     if not ok or frame is None:
-                        self._fault('Camera disconnected; retrying' if live else 'Video ended')
+                        if live and self.calibration is not None:
+                            self._fault('Camera disconnected; calibrated monitoring stopped. Restart and verify the driver before reusing calibration.')
+                        else:
+                            self._fault('Camera disconnected; retrying' if live else 'Video ended')
                         if history:
                             try: history.record(session_id, {'status': 'STALE', 'reason': self.fault})
                             except Exception as exc: self.history_error = f'{type(exc).__name__}: {exc}'
-                        retry = live
+                        retry = live and self.calibration is None
                         break
+                    if self.calibration is not None and (frame.shape[1], frame.shape[0]) != self.calibration_frame_size:
+                        raise RuntimeError('Camera resolution changed; calibrated eye mode cannot be trusted')
                     source_ms = round((acquired - origin) * 1000) if live else round(frame_id * 1000 / fps)
                     if not live:
                         delay = frame_id / fps - (time.monotonic() - origin)

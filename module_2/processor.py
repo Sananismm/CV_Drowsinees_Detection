@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parent
 
 
 class SG2Processor:
-    def __init__(self,checkpoint=None,method_config=None,threshold=None,cnn=None):
+    def __init__(self,checkpoint=None,method_config=None,threshold=None,cnn=None,classification_filter=None):
         if method_config is None:
             frozen=json.loads((ROOT/"final_method.json").read_text())
             method_config=frozen["selected"]
@@ -31,6 +31,9 @@ class SG2Processor:
         if cnn is None and self.config["method"]!="EAR":
             from .cnn import CNNInference
             cnn=CNNInference(checkpoint or ROOT/"models/best.pt")
+        if classification_filter is not None and (self.config['method'] != 'EAR' or not callable(getattr(classification_filter, 'update', None)) or not callable(getattr(classification_filter, 'reset', None))):
+            raise ValueError('classification_filter requires an EAR method and update()')
+        self.classification_filter=classification_filter
         self.cnn=cnn
         self.smoother=OpenHysteresis(self.config["open_frames"],self.config["max_open_delay_sec"])
         self.tracker=ClosureTracker();self.last_frame=None;self.last_time=None;self.ended=False
@@ -43,6 +46,10 @@ class SG2Processor:
         t=ear["timestamp_sec"]
         if self.last_frame is not None and (frame_id<=self.last_frame or t<=self.last_time):
             raise ValueError("frame IDs and timestamps must strictly increase")
+        if self.classification_filter is not None:
+            if self.last_time is not None and t - self.last_time > 0.2:
+                self.classification_filter.reset()
+            ear['eye_state'] = self.classification_filter.update(ear['ear'] if ear['valid'] else None)
         cn=dict(eye_state="UNKNOWN",valid=False,eyes=[],reason="invalid_geometry",called=False)
         boxes=[];inference_ms=0
         if ear["valid"]:

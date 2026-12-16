@@ -2,6 +2,14 @@
 
 Status: INCOMPLETE — do not merge to main or tag as a release until the acceptance gates in the project brief are met.
 
+## Latest eye-closure investigation
+- Guided stationary camera diagnostics were repeated with operator-controlled closure markers at four processing sizes. The original fixed EAR threshold detected a sustained closure in one run, but missed marked closures in other runs. The runs were sequential and the operator labels are not independent ground truth, so they do not establish whether image size caused the differences or quantify accuracy. Reliable eye-closure detection remains a release blocker.
+- A synthetic SG2–SG6 integration test confirms that a valid sustained CLOSED observation reaches the prolonged-closure decision and requests a buzzer, while face loss produces insufficient evidence and suppresses the request. This does not verify physical GPIO or solve inconsistent upstream classification.
+- Added an experimental, explicitly activated calibration wizard. It requires separated training and holdout samples and rejects inadequate coverage, overlapping distributions and poor holdout results. The operator samples investigated so far did not justify activating a calibration; the baseline remains the default and neither mode is validated for driving use. Calibration is bound to camera and frame dimensions, and calibrated monitoring stops on camera disconnect.
+- A camera diagnostic can collect numerical observations with explicit operator action, without recording video. Individual measurements are not included in this repository. Intermediate files previously kept in temporary storage are no longer present after the environment reset; their absence prevents further independent reanalysis of those runs.
+- Current local regressions: 96 SG5 unittest cases, 144 application/SG1/SG4 pytest cases (plus 38 subtests), and 45 SG2 cases passed. The SG2 cases used a separately installed test-only PyTorch. The 1280×720 offscreen layout placed all controls inside the window; this geometry check is not a full visual acceptance test. CI must pass again for the new commit.
+- Issue #20 owner acceptance, reliable real-world detection, complete security remediation, sustained system testing, and physical LED/buzzer verification remain open. The physical hardware is currently unavailable. Keep PR #46 draft and main unchanged.
+
 ## Verified discovery
 - Remote main fetched at a6f2e78571c3ae0e36f994a9c0c09de67f9bbda6; development branch `release/driveguard-v1` created. Existing subgroup history preserved.
 - Target reports NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super, ARM64, Ubuntu 22.04.5, L4T R36.4.7, Python 3.10.12, 7.4 GiB reported RAM, MAXN_SUPER. Exact 8 GB SKU is not independently established.

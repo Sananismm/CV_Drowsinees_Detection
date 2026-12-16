@@ -94,6 +94,42 @@ def test_disconnect_reopens_with_fresh_pipeline(monkeypatch):
     assert len(sessions) >= 2 and sessions[0] != sessions[1]
 
 
+def test_disconnect_stops_calibrated_monitoring(monkeypatch):
+    import threading
+    import cv2
+    import app.runtime as module
+    finished = threading.Event()
+    opened = []
+    class Capture:
+        def __init__(self, source): opened.append(source)
+        def isOpened(self): return True
+        def set(self, *args): pass
+        def get(self, *args): return 30
+        def read(self): return False, None
+        def release(self): finished.set()
+    class FakePipeline:
+        def __init__(self, model, session, eye_calibration): pass
+        def close(self): pass
+    class FakeHistory:
+        def start(self, *args): pass
+        def record(self, *args): pass
+        def finish(self, *args): pass
+        def close(self): pass
+    monkeypatch.setattr(cv2, 'VideoCapture', Capture)
+    monkeypatch.setattr(module, 'Pipeline', FakePipeline)
+    monkeypatch.setattr(module, 'History', FakeHistory)
+    runtime = module.Runtime(0, calibration=object(), calibration_frame_size=(640, 480))
+    runtime.start()
+    try:
+        assert finished.wait(5)
+        runtime.worker.join(2)
+        assert not runtime.worker.is_alive()
+        assert 'calibrated monitoring stopped' in runtime.snapshot()[1]
+        assert opened == [0]
+    finally:
+        assert runtime.stop()
+
+
 def test_watchdog_detects_stall_without_gui_polling():
     import threading
     import time
