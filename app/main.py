@@ -230,8 +230,8 @@ class Window(QMainWindow):
         wizard=CalibrationWizard(self.runtime,context,self)
         if wizard.exec() != QDialog.Accepted or wizard.candidate is None: return
         try:
-            if self.current_calibration_context() != context:
-                raise ValueError('Camera or frame size changed during calibration; retry.')
+            if self.runtime.session_id != wizard.session_id or self.current_calibration_context() != context:
+                raise ValueError('Camera session or frame size changed during calibration; retry.')
             save_bound_calibration(wizard.candidate,context,self.calibration_path)
         except (OSError, ValueError, TypeError) as exc:
             QMessageBox.warning(self, 'Calibration not applied', str(exc)); return

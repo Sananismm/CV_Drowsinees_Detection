@@ -1,4 +1,5 @@
 import os
+import pytest
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 from PySide6.QtWidgets import QApplication
 from app.services.history import History
@@ -54,4 +55,29 @@ def test_settings_dialog_and_source_change(monkeypatch):
     assert window.video_title.text() == 'RECORDED VIDEO'
     window.use_camera()
     assert window.source == 2 and window.video_title.text() == 'LIVE CAMERA'
+    window.close()
+
+
+def test_calibration_rejects_camera_session_change_before_apply(monkeypatch):
+    app = QApplication.instance() or QApplication([])
+    warnings = []
+    class FakeRuntime:
+        def __init__(self, source, **kwargs):
+            self.worker = None; self.history_error = None; self.session_id = 'new-session'
+        def start(self): pass
+        def stop(self): return True
+        def snapshot(self):
+            return {'face': {'status': 'OK', 'image_width': 640, 'image_height': 480}}, None, None
+    class FakeWizard:
+        def __init__(self, runtime, context, parent):
+            self.session_id = 'old-session'; self.candidate = object()
+        def exec(self): return gui.QDialog.Accepted
+    monkeypatch.setattr(gui, 'Runtime', FakeRuntime)
+    monkeypatch.setattr(gui, 'CalibrationWizard', FakeWizard)
+    monkeypatch.setattr(gui.QMessageBox, 'warning', lambda *args: warnings.append(args[2]))
+    monkeypatch.setattr(gui, 'save_bound_calibration', lambda *args: pytest.fail('must not save'))
+    window = gui.Window(0)
+    window.calibrate_eyes()
+    assert warnings and 'session' in warnings[0]
+    assert window.calibration is None
     window.close()
