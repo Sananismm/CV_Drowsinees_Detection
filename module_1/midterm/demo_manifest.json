@@ -1,0 +1,44 @@
+{
+  "assembled_date": "2026-12-16",
+  "source_outputs_date": "2026-10-27",
+  "scope": "montage of retained annotated outputs; no new inference or accuracy claim",
+  "fps": 25,
+  "width": 960,
+  "height": 540,
+  "decoded_frames": 500,
+  "duration_seconds": 20,
+  "demo_sha256": "7979b17795b588e6a382f5bbc306291ddb587dc540581d5957fb79e9a9dc3d99",
+  "bytes": 6477384,
+  "sources": [
+    {
+      "source_clip": "P10427801_na.mp4",
+      "annotated_source_sha256": "6f12dda39cb58409c66694649f78a5c258ed75c72c605b897a6a963bc308706e",
+      "source_frame_start": 0,
+      "frames": 100
+    },
+    {
+      "source_clip": "P1043061_na.mp4",
+      "annotated_source_sha256": "4cef0ff74112270b35a8446b9708affafa8cd7c3eae0082ea9a18cb2fc293c17",
+      "source_frame_start": 0,
+      "frames": 100
+    },
+    {
+      "source_clip": "P1043079_na.mp4",
+      "annotated_source_sha256": "1b28736edc7368aac9fe0b9c7a33b9d1094811428236ffb885c3e4ed9ffbac15",
+      "source_frame_start": 0,
+      "frames": 100
+    },
+    {
+      "source_clip": "P1043080_na.mp4",
+      "annotated_source_sha256": "651b667ba640e4b263185df378e92f1437d005e7de15b7f2be9e565f92ddb7c5",
+      "source_frame_start": 0,
+      "frames": 100
+    },
+    {
+      "source_clip": "P1043128_na.mp4",
+      "annotated_source_sha256": "d66e66e0f2559b34daffa3d4207e3b5e8e1dfa9ea0918c3c0a42fa4df29c2739",
+      "source_frame_start": 0,
+      "frames": 100
+    }
+  ]
+}

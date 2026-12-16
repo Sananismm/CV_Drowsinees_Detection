@@ -1,0 +1,6 @@
+# Core versions used for the historical Windows SG1 measurements.
+# Use Python 3.12. The complete historical environment is ../../requirements-lock.txt.
+mediapipe==0.10.35
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+jsonschema>=4.23,<5

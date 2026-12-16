@@ -1,0 +1,10 @@
+{
+  "distribution": "dlib-bin",
+  "version": "20.0.1.post1",
+  "import_name": "dlib",
+  "publisher": "alesanfra",
+  "source": "https://pypi.org/project/dlib-bin/20.0.1.post1/",
+  "wheel": "dlib_bin-20.0.1.post1-cp312-cp312-win_amd64.whl",
+  "pypi_published_wheel_sha256": "86a3f7e03d348921e5e05b309029c0925a314bd7927587db137873e1e003e029",
+  "note": "Third-party prebuilt Windows wheel, not the official dlib source distribution. Installed only into local deps directory. This field records the checksum published by PyPI, not a separate local archive hash."
+}
