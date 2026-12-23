@@ -1,6 +1,6 @@
 # DriveGuard v1.0 — Final Academic Submission
 
-Publication candidate for annotated tag `v1.0-final`. Use the exact green final main commit and attach verified assets listed in the [submission inventory](../deliverables/README.md). The [checklist](../FINAL_SUBMISSION_CHECKLIST.md) records remaining publication gates.
+Publication candidate for annotated tag `v1.0-final`. Use the exact green final main commit and link the committed deliverables in the [submission inventory](../deliverables/README.md). Use release assets for verified files above the Git push limit. The [checklist](../FINAL_SUBMISSION_CHECKLIST.md) records remaining publication gates.
 
 DriveGuard integrates all six CS-477 subgroups on Jetson Orin Nano. The application shares a pretrained CPU MediaPipe model across eye and mouth cues, applies SG4 temporal analysis and SG5 decision fusion, then exposes SG6 software alert requests and delivery faults in the Qt dashboard.
 

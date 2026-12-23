@@ -7,6 +7,22 @@ CS-477 Computer Vision, NUST SEECS. Team G1-D2, led by Muhammad Sanan Khan. Driv
 
 *DriveGuard dashboard in synthetic replay mode. The replay uses scripted cues and has no camera or GPIO access.*
 
+## Submission files
+
+| Deliverable | Repository path |
+| --- | --- |
+| System Engineering Document | [deliverables/system_engineering/OEL_Drowsiness_System_Engineering_Completed.docx](deliverables/system_engineering/OEL_Drowsiness_System_Engineering_Completed.docx) |
+| Original system engineering plan | [deliverables/system_engineering/system_engineering_plan.md](deliverables/system_engineering/system_engineering_plan.md) |
+| Face-Off presentation | [deliverables/face_off/DriveGuard_Competition_Pitch.pptx](deliverables/face_off/DriveGuard_Competition_Pitch.pptx) |
+| SG1 final demo | [module_1/midterm/SG1_Demo_Final.mp4](module_1/midterm/SG1_Demo_Final.mp4) |
+| SG2 final demo | [module_2/midterm/SG2_Demo_Final.mp4](module_2/midterm/SG2_Demo_Final.mp4) |
+| SG3 final demo | [module_3/module_3/midterm/SG3_Demo_Final.mp4](module_3/module_3/midterm/SG3_Demo_Final.mp4) |
+| SG4 final demo | [module_4/midterm/SG4_Demo_Final.mp4](module_4/midterm/SG4_Demo_Final.mp4) |
+| SG5 final demo | [module_5/midterm/SG5_Demo_Final.mp4](module_5/midterm/SG5_Demo_Final.mp4) |
+| SG6 final demo | [embedded_6/midterm/SG6_Demo_Final.mp4](embedded_6/midterm/SG6_Demo_Final.mp4) |
+| Full Jetson walkthrough | Pending `deliverables/demos/end_to_end/DriveGuard_End_to_End_Jetson.mp4`. [Recording procedure](deliverables/demos/end_to_end/README.md) |
+| Official GitHub Release | Pending [`v1.0-final`](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) |
+
 ## Architecture
 
 Camera or recorded video → SG1 MediaPipe landmarks → SG2 eye cues and SG3 mouth cues → SG4 temporal evidence → SG5 decision/status → SG6 watchdog, dashboard and software alert requests.

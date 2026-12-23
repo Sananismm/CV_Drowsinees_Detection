@@ -4,9 +4,9 @@ Audit baseline `59061bcfe24c588a764fbf8a38e474a44c5ceaac`. GitHub Actions [51332
 
 | Requirement | Status | Location and remaining work |
 | --- | --- | --- |
-| A. System Engineering Document | PASS | [Original team DOCX and implementation supplement](deliverables/system_engineering/README.md). The preserved December 10 plan is rooted at [system_engineering_plan.md](system_engineering_plan.md). |
+| A. System Engineering Document | PASS | [Original team DOCX and implementation supplement](deliverables/system_engineering/README.md). The preserved December 10 plan is in [deliverables/system_engineering](deliverables/system_engineering/system_engineering_plan.md). |
 | B. Face-Off presentation | PASS | [Five-slide PPTX](deliverables/face_off/DriveGuard_Competition_Pitch.pptx). The project lead selected this deck for submission. Native PowerPoint opened all five slides. |
-| C. Subgroup demo videos | MISSING | [Asset index](deliverables/README.md). SG1 through SG4 and SG6 have accessible demo links. SG6 documents the live dashboard. Device provenance remains open. The SG5 video is pending. |
+| C. Subgroup demo videos | PASS | [Six actual final MP4s](deliverables/README.md) in subgroup midterm directories. All passed playback checks and fit below 100 MB. SG6 device provenance remains open. |
 | D. End-to-end demonstration video | MISSING | [Recording procedure](deliverables/demos/end_to_end/README.md). No verified complete current Jetson walkthrough. |
 | E. Subgroup source | PASS | [Six-module directory and instructions](README.md#subgroups). Demo completion is tracked under C. |
 | F. Integrated source | PASS | [Runtime composition](app/pipeline.py), [watchdog/runtime](app/runtime.py) and [architecture](docs/FINAL_ARCHITECTURE.md). Device acceptance is tracked separately. |

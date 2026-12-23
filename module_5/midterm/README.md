@@ -1,5 +1,7 @@
 # SG5 Midterm Integration
 
+Updated submission recording: [SG5_Demo_Final.mp4](SG5_Demo_Final.mp4). Annotated recorded-input integration with SG5 score, status and NORMAL, WARNING and DROWSY outputs. 1,177 frames, 47.08 s.
+
 **Rafed Aftab 457967 and Filza Umar 464340** · **G1-D2** · **28 October 2026**
 
 This package runs SG5 independently and as part of the available driver
