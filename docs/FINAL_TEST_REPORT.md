@@ -2,9 +2,9 @@
 
 ## Submission verification
 
-- [Main regression run 51332686651](https://github.com/Sananismm/CV_Drowsinees_Detection/actions/runs/51332686651) passed both jobs on `59061bcfe24c588a764fbf8a38e474a44c5ceaac` after PR #55. The standalone SG3 fixture runner is included in the submission workflow.
+- [Main regression run 51332686651](https://github.com/Sananismm/CV_Drowsinees_Detection/actions/runs/51332686651) passed both jobs on `59061bcfe24c588a764fbf8a38e474a44c5ceaac` after PR #55. The [submission pull request run](https://github.com/Sananismm/CV_Drowsinees_Detection/actions/runs/51342347544) also passed both jobs with 96 SG5, 145 SG1/SG4/application and 45 SG2 checks, plus four SG3 fixture checks and 38 subtests. The [main merge run](https://github.com/Sananismm/CV_Drowsinees_Detection/actions/runs/51342634672) tracks the same checks on the merged tree.
 - On the Windows audit host, verified the pinned model and processed 150 recorded frames with actual SG1–SG5 modules and SG6 request validation. SG1 returned OK for all 150 frames; SG2 returned OPEN on all; 60 decision packets passed the SG6 consumer. No yawn was emitted in this slice. This proves recorded-input interoperability, with no ground-truth accuracy or physical alert measurement.
-- Local SG5 unit tests passed all 96 cases and the standalone SG3 fixture runner passed all four cases. On Windows, three POSIX file-mode assertions failed because Windows does not expose Unix owner-only permissions through `st_mode`. The Linux workflow retains these assertions; no test was disabled. Historical target, simulated, and local recorded results are distinct.
+- Local SG5 unit tests passed all 96 cases and the standalone SG3 fixture runner passed all four cases. The complete local pytest run returned 187 passed and three failed. The three Windows failures were POSIX file-mode assertions that failed because Windows does not expose Unix owner-only permissions through `st_mode`. The Linux workflow retains these assertions; no test was disabled. Historical target, simulated, and local recorded results are distinct.
 - Fresh Jetson access and an end-to-end recording were unavailable during this audit. Live eye classification, GPIO, longer stability and subgroup ownership acceptance remain open.
 
 ## Historical target log

@@ -5,7 +5,7 @@ The [checklist](../FINAL_SUBMISSION_CHECKLIST.md) records verification and missi
 | Item | File or evidence | Status |
 | --- | --- | --- |
 | System Engineering Document | [Original DOCX and current implementation notes](system_engineering/README.md), [original Markdown](../system_engineering_plan.md) | Original preserved with a current-system supplement |
-| Face-Off presentation | [DriveGuard_Competition_Pitch.pptx](face_off/DriveGuard_Competition_Pitch.pptx) | Five-slide deck from the project workspace, pending confirmation if a different deck was presented |
+| Face-Off presentation | [DriveGuard_Competition_Pitch.pptx](face_off/DriveGuard_Competition_Pitch.pptx) | Five-slide deck selected by the project lead for submission and opened in PowerPoint |
 | SG1 face and landmarks | [demo_video.mp4 at 258677a](https://github.com/Sananismm/CV_Drowsinees_Detection/blob/258677a/module_1/midterm/demo_video.mp4), [source attribution](https://github.com/Sananismm/CV_Drowsinees_Detection/blob/258677a/module_1/midterm/ATTRIBUTION.md) | Existing annotated montage, 500 decoded frames over 20.0 s |
 | SG2 eyes and blinks | [Existing annotated stills and execution instructions](../module_2/README.md) | Original video or authorized link missing |
 | SG3 yawn and facial cues | [Existing annotated saved-input clip](../module_3/SG3%20Project/results/sg3/recorded_videos/sg3_driver_sample_02_20261207_153517_217382.mp4) | Existing standalone SG3 evidence, 577 decoded frames over 23.08 s. Confirm reuse authorization before release redistribution. |
