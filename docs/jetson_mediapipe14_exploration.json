@@ -1,0 +1,16 @@
+{
+  "frames": 100,
+  "face_present_frames": 0,
+  "resolution": [
+    640,
+    480
+  ],
+  "elapsed_seconds": 5.610773981999955,
+  "capture_and_processing_fps": 17.82285301828449,
+  "mean_sg1_ms": 13.88892064000629,
+  "median_sg1_ms": 13.464521500054616,
+  "p95_sg1_ms": 17.865436999727535,
+  "mean_acquisition_return_to_decision_ms": 14.849133059983615,
+  "scope": "Live camera; acquisition-return to pipeline completion excludes camera exposure, display, and hardware alert. No accuracy measurement.",
+  "frames_or_landmarks_saved": false
+}

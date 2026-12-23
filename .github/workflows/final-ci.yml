@@ -1,0 +1,60 @@
+name: DriveGuard prototype regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Qt runtime libraries
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0
+      - name: Install test dependencies
+        run: python -m pip install 'pip==26.3.1' 'setuptools==84.2.1' && python -m pip install 'numpy==1.26.4' 'opencv-contrib-python==4.10.0.84' 'mediapipe==0.10.18' 'PyYAML==6.0.2' 'jsonschema==4.23.0' 'pytest==9.2.0' 'PySide6-Essentials==6.8.0.2' 'ruff==0.17.7'
+      - name: Syntax and regression
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python module_1/scripts/download_model.py
+          python -m compileall -q app module_5/midterm
+          ruff check app module_2/processor.py scripts/stability_jetson.py scripts/benchmark_jetson.py scripts/diagnose_eye_closure.py scripts/summarize_eye_diagnostic.py --select E9,F63,F7,F82
+          python -m unittest discover -s module_5/midterm/tests -q
+          python -m pytest module_1/tests module_4/tests tests -q --junitxml=test-results.xml
+      - name: Deterministic face loss replay
+        run: |
+          python -m module_5.midterm.demo --scenario face_lost --output /tmp/driveguard-replay
+          python embedded_6/sg5_handoff/consume.py --input /tmp/driveguard-replay/sg6_stream.jsonl --events-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: test-results.xml
+          if-no-files-found: warn
+  sg2-optional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only test dependencies
+        run: |
+          python -m pip install 'numpy==1.26.4' 'opencv-python-headless==4.10.0.84' 'pytest==9.2.0' 'matplotlib>=3.8,<4'
+          python -m pip install 'torch==2.5.1' --index-url https://download.pytorch.org/whl/cpu
+      - name: SG2 tests
+        run: python -m pytest module_2/tests -q --junitxml=sg2-test-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sg2-test-results
+          path: sg2-test-results.xml
+          if-no-files-found: warn

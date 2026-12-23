@@ -1,0 +1,15 @@
+{
+  "requested_seconds": 300,
+  "elapsed_seconds": 300.0185569780001,
+  "frames": 5987,
+  "fps_including_capture": 19.955432291606606,
+  "mean_sg1_ms": 11.970148928678075,
+  "max_sg1_ms": 34.77042100030303,
+  "process_cpu_seconds": 114.255648032,
+  "initial_rss_bytes": 154132480,
+  "final_rss_bytes": 134647808,
+  "peak_rss_kib": 994484,
+  "error": null,
+  "interrupted": false,
+  "scope": "Live capture and SG1-SG5 inference; no GUI or physical alert; no frames or landmarks saved. RSS includes Python and native libraries."
+}
