@@ -1,5 +1,5 @@
 # System Engineering Document
-The [completed team DOCX](OEL_Drowsiness_System_Engineering_Completed.docx) and [original engineering plan](../../system_engineering_plan.md) are preserved as submitted by the team. The December 10 plan predates the December 16 integration. Read the following corrections with it.
+The [completed team DOCX](OEL_Drowsiness_System_Engineering_Completed.docx) and [original engineering plan](system_engineering_plan.md) are preserved as submitted by the team. The December 10 plan predates the December 16 integration. Read the following corrections with it.
 
 | Topic | Current implementation or evidence |
 | --- | --- |

@@ -1,5 +1,7 @@
 # SG-3 Midterm Evaluation – Yawn / Facial-Cue Detection
 
+Updated submission recording: [SG3_Demo_Final.mp4](SG3_Demo_Final.mp4). Recorded driver footage with mouth geometry and yawn events. 577 frames, 23.08 s.
+
 **Course:** CS-477 Computer Vision – SEECS CV Face-Off 2026
 **Stream B:** Driver Drowsiness Monitoring System
 **Subgroup:** SG-3  |  **Members:** Saad Ahmed Butt, Abdul Moeed
