@@ -1,102 +1,53 @@
-> **DriveGuard prototype work in progress:** The development branch contains a preliminary PySide dashboard and Jetson camera integration. It is not a certified automotive safety product or a completed release. GPIO alerts, recovery, analytics and other acceptance gates remain open. See [release progress](FINAL_RELEASE_PROGRESS.md), [test report](docs/FINAL_TEST_REPORT.md), and [audit](docs/FINAL_SYSTEM_AUDIT.md). The existing subgroup documentation below remains the source for their historical work.
+# DriveGuard — driver drowsiness monitoring
+CS-477 Computer Vision, NUST SEECS. Team G1-D2, led by Muhammad Sanan Khan. DriveGuard monitors eye and mouth behavior over time on an NVIDIA Jetson Orin Nano. This is an academic prototype. Physical alert, reliable eye-closure and vehicle safety acceptance remain open.
 
-Prototype quick start: `./scripts/setup_jetson.sh` then `./scripts/run_driveguard.sh`. For a clearly labeled synthetic replay use `./scripts/run_demo.sh drowsy`. See the [user manual](docs/USER_MANUAL.md), [architecture](docs/FINAL_ARCHITECTURE.md), and [known limitations](docs/KNOWN_LIMITATIONS.md).
+[Submission checklist](FINAL_SUBMISSION_CHECKLIST.md) · [All deliverables and demo links](deliverables/README.md) · [System Engineering Document](deliverables/system_engineering/README.md) · [Face-Off PPTX](deliverables/face_off/DriveGuard_Competition_Pitch.pptx) · [Release location](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) (pending)
 
-![DriveGuard simulation dashboard, showing synthetic data](docs/assets/driveguard-simulation.png)
+## Architecture
 
-# Driver Drowsiness Monitoring System
+Camera or recorded video → SG1 MediaPipe landmarks → SG2 eye cues and SG3 mouth cues → SG4 temporal evidence → SG5 decision/status → SG6 watchdog, dashboard and software alert requests.
 
-CS-477 Computer Vision  
-SEECS CV Face-Off 2026
+The app shares one model and uses actual subgroup code and documented adapters. The dashboard shows an unavailable state when evidence or delivery is invalid, and camera retry creates a new session. See [architecture](docs/FINAL_ARCHITECTURE.md) and [interfaces](interfaces/README.md).
 
-## Overview
+## Subgroups
 
-This project develops a Driver Drowsiness Monitoring System targeting deployment
-on the NVIDIA Jetson Orin Nano 8GB. PC integration and physical target validation
-are reported separately; this description is not a claim of complete deployment.
+| Team | Contribution | Source and execution |
+| --- | --- | --- |
+| SG1 | Face and landmark detection | [Source, dependencies, tests, results and setup](module_1/README.md) |
+| SG2 | EAR eye state, blinks and closure | [Source, dependencies, tests and evaluation](module_2/README.md) |
+| SG3 | Mouth geometry and yawn events | [Standalone source, integrated adapter and tests](module_3/README.md) |
+| SG4 | Temporal windows and metrics | [Engine, requirements, tools, tests and results](module_4/README.md) |
+| SG5 | Risk fusion and alert decisions | [Decision engine, replay, tests and results](module_5/midterm/README.md) |
+| SG6 | Jetson deployment, alert handoff and fault handling | [Runtime, interfaces and evaluation evidence](embedded_6/README.md) |
 
-The system observes a driver's facial and behavioral cues over time and determines
-whether the driver is awake, showing signs of fatigue, or drowsy.
+SG1–SG6 contributed their respective modules and evaluation evidence. The repository preserves contributor history, [pinned upstream provenance](integration/sg5_midterm_sources.json), and attribution in each subgroup's documentation. [Historical overview](https://github.com/Sananismm/CV_Drowsinees_Detection/blob/59061bcfe24c588a764fbf8a38e474a44c5ceaac/README.md).
 
-The complete system follows the pipeline:
+## Jetson installation and execution
 
-Camera → Face & Landmark Detection → Eye / Facial Cue Analysis →
-Temporal Behaviour Analysis → Drowsiness Decision → Alert
+The exercised platform was ARM64 Jetson Orin Nano with Ubuntu 22.04 / L4T R36.4.7, Python 3.10, OpenCV, MediaPipe CPU/XNNPACK and a USB camera. Setup requires network access for dependencies and the verified model. A connected display or X11 session is needed for the dashboard.
 
-The project is divided into six technical sub-groups. Each sub-group develops and
-evaluates its module independently using agreed input/output interfaces before
-progressive integration into the complete embedded system.
-
----
-
-## System Pipeline
-
-```text
-Camera
-   │
-   ▼
-┌───────────────────────────────┐
-│ SG-1                         │
-│ Driver Face & Landmark       │
-│ Detection                    │
-│                              │
-│ Frame → Face / Landmarks     │
-└──────────────┬────────────────┘
-               │
-        ┌──────┴───────┐
-        │              │
-        ▼              ▼
-┌───────────────┐ ┌─────────────────┐
-│ SG-2          │ │ SG-3            │
-│ Eye State &   │ │ Yawn & Facial   │
-│ Blink Analysis│ │ Cue Analysis    │
-└───────┬───────┘ └────────┬────────┘
-        │                  │
-        └─────────┬────────┘
-                  │
-                  ▼
-        ┌──────────────────────┐
-        │ SG-4                 │
-        │ Temporal Behaviour   │
-        │ Analysis             │
-        └──────────┬───────────┘
-                   │
-                   ▼
-        ┌──────────────────────┐
-        │ SG-5                 │
-        │ Drowsiness Decision  │
-        │ & Alert Logic        │
-        └──────────┬───────────┘
-                   │
-                   ▼
-        ┌──────────────────────┐
-        │ SG-6                 │
-        │ Embedded Deployment  │
-        │ & System Integration │
-        │                      │
-        │ NVIDIA Jetson Orin   │
-        │ Nano                 │
-        └──────────┬───────────┘
-                   │
-                   ▼
-             Driver Alert
+```bash
+git clone https://github.com/Sananismm/CV_Drowsinees_Detection.git
+cd CV_Drowsinees_Detection
+./scripts/setup_jetson.sh
+./scripts/doctor.sh --camera 0 --frames 5
+./scripts/run_driveguard.sh --camera 0
+./scripts/run_driveguard.sh --video /path/to/authorized-driver.mp4
+./scripts/run_demo.sh drowsy
+./scripts/run_tests.sh
 ```
 
-## SG5 midterm integration checkpoint
+The camera, file and synthetic commands are separate modes. The synthetic demo exercises SG4/SG5 from scripted cues without a camera or physical outputs. The SG2 test job uses separate test-only CPU PyTorch. See the [deployment guide](docs/JETSON_DEPLOYMENT_GUIDE.md), [user manual](docs/USER_MANUAL.md) and [CI workflow](.github/workflows/final-ci.yml).
 
-On branch `sg5-midterm-integration`, SG5 consumes the actual SG4 temporal engine
-and connects the available SG1 and SG2 source with a documented causal SG3
-adapter. The status-aware SG6 consumer produces hardware requests without
-operating physical GPIO. Original subgroup work is preserved and attributed.
+## Verified performance and limitations
 
-- [SG5 setup and module documentation](module_5/midterm/README.md)
-- [Exact viva command sequence](module_5/midterm/scripts.md)
-- [Midterm evidence report](module_5/midterm/report/SG5_Midterm_Report.pdf)
-- [Interface and owner acceptance tracking](documentation/sg5_midterm_interfaces.md)
-- [Pinned upstream source provenance](integration/sg5_midterm_sources.json)
-- [Team project board](https://github.com/users/Sananismm/projects/2) (team access)
-- [Outstanding semantic and hardware acceptance](https://github.com/Sananismm/CV_Drowsinees_Detection/issues/20)
+- Final prototype, 100 real 640×480 no-face camera frames on the Jetson. **20.10 FPS** including capture and processing, **12.31 ms** mean SG1, **17.27 ms** P95 SG1 and **13.26 ms** mean read-return to processing completion. GUI, exposure, buffering and physical alert are outside the measured latency.
+- Separate 300.02-second capture/inference probe. **5,987 frames**, **19.96 FPS** and no reported exception. GUI and physical alerts were excluded.
+- Historical detector-only test on 150 recorded frames. Haar **31.65 ms**, YuNet **17.89 ms** mean. Face-return coverage does not measure detection accuracy. The current application uses MediaPipe.
+- One physical USB reconnect created a new session and returned to OK, followed by intermittent insufficient evidence. Guided live closure attempts missed some marked closures. No GPIO actuation, alert latency, GPU performance, real-world accuracy or automotive safety validation is established.
 
-Saved-video execution demonstrates software interoperability, not independently
-labelled driver accuracy or live Jetson camera readiness. Midterm requirements
-and remaining hardware checks are mapped in the report and SG5 documentation.
+[Benchmark methodology](docs/FINAL_BENCHMARK_RESULTS.md) · [Test report](docs/FINAL_TEST_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Dependency findings](docs/SECURITY_AUDIT.md)
+
+## Repository map
+
+`app/` holds Qt and the integrated runtime. `module_1/` through `module_5/` and `embedded_6/` preserve subgroup work. `integration/` and `interfaces/` describe shared contracts, `scripts/` and `tests/` run and verify them, and `docs/`, `documentation/` and `deliverables/` hold engineering and submission evidence.

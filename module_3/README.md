@@ -1,3 +1,13 @@
+# SG3 — Mouth geometry and yawn analysis
+
+The [standalone SG3 project](SG3%20Project/scripts/sg3_yawn_detector.py) merged in PR #55 runs its own SG1 copy and visualizes yawn state. Use Python 3.11 with MediaPipe, OpenCV and NumPy. From the repo root, run `python "module_3/SG3 Project/scripts/sg3_interface_test.py"` for the SG1 packet fixtures, or `python "module_3/SG3 Project/scripts/sg3_yawn_detector.py" --video /path/to/authorized-driver.mp4` for the desktop demo. The input is an SG1 landmark packet and the standalone output is `sg3.v1`. See [results](SG3%20Project/results/sg3/) and [demo evidence](../deliverables/README.md).
+
+The integrated path uses [the causal SG3 adapter](../module_5/midterm/sg3_adapter.py). It shares the main SG1 landmarks, converts coordinates to pixels, resets missing cue observations and exposes a pre-debounce active flag to SG4. The standalone detector uses normalized geometry and emits a post-confirmation active flag, so replacing the adapter would change the MAR and apply persistence twice. The adapter carries the original 0.50/0.45 thresholds and 1.5 s confirmation period. SG3 and SG4 owner acceptance and independent real-video calibration remain open.
+
+Historical Week 5 and midterm artifacts are preserved in [Progress till Week 5](Progress%20till%20Week%205/) and [the original midterm directory](module_3/). The standalone SG1 copy and raw fixtures retain the subgroup's reproducibility. The integrated app does not import that copy.
+
+## Original module overview
+
 Week 5 — SG3 Yawn \& Facial-Cue Analysis
 
 1\. Introduction
@@ -281,4 +291,3 @@ The experiment demonstrated the importance of temporal persistence in distinguis
 The SG3 module also provides a reproducible V1 output structure containing the frame number, MAR value, threshold, yawn cue, persistence information, confidence, and processing time.
 
 Overall, the Week 5 work established a functional and measurable Yawn \& Facial-Cue Analysis module suitable for integration into the broader Driver Drowsiness Monitoring system.
-

@@ -1,5 +1,14 @@
 # DriveGuard release progress
 
+## Academic submission status
+
+PR #46 and PR #55 are on main. The [submission checklist](FINAL_SUBMISSION_CHECKLIST.md) tracks asset verification and the [deliverable index](deliverables/README.md) gives access paths. The prior production acceptance criteria remain open. Publishing an academic release with these gates open requires explicit authorization and verified mandatory artifacts. Issue #20 remains open.
+
+## Historical prototype work log
+
+The entries below describe the pre-merge development sequence and are retained as historical evidence. Statements about draft PR #46 and older CI refer to the recorded stage of work. See the [test report](docs/FINAL_TEST_REPORT.md) for the current status.
+
+
 Status: INCOMPLETE — do not merge to main or tag as a release until the acceptance gates in the project brief are met.
 
 ## Latest eye-closure investigation
