@@ -11,3 +11,7 @@ The official MediaPipe 1.4.0 ARM64 wheel was installed separately on Python 3.10
 ## Isolated Python 3.11 candidate
 
 On 16 December 2026 an isolated ARM64 Python 3.11.18 distribution was downloaded from the Astral python-build-standalone release and checked against the release asset SHA-256. A separate temporary environment installed MediaPipe 1.4.0, Pillow 13.0.0, NumPy 1.26.4, OpenCV 4.11.0.86, Qt and test dependencies. `pip check` found no broken requirements and `pip-audit 2.10.1` reported no known vulnerabilities in that candidate environment at the time of the scan. This result does not apply to the existing Python 3.10 application environment and does not prove the candidate secure. The candidate passed 96 SG5 tests and 145 SG1/SG4/application tests (plus 38 subtests). The production pipeline returned OK and 478 landmarks on one public MediaPipe portrait; this is a single still-image smoke test, not an accuracy assessment. The candidate has not been adopted or validated for face-present camera operation, sustained stability, installation reproducibility, or release use. The original dependency security blocker remains open until a validated candidate replaces the affected runtime.
+
+## Submission disposition
+
+The deployed runtime was not migrated in this submission pass. The historical advisory counts describe only their recorded Jetson environments and dates. Re-audit the exact target environment before production or wider deployment. Do not publish unapproved identifiable footage or private event exports.

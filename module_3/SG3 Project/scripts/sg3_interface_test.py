@@ -113,3 +113,6 @@ else:
     print("SG-3 INTERFACE TESTING: REVIEW REQUIRED")
 
 print("=" * 65)
+
+if passed != total:
+    raise SystemExit(1)

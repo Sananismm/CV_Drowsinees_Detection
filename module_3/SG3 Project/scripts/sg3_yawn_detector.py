@@ -6,7 +6,6 @@ import json
 import csv
 import argparse
 import threading
-import winsound
 from pathlib import Path
 from datetime import datetime
 
@@ -185,6 +184,11 @@ class SG3YawnDetector:
 # ==========================================
 
 def play_beep():
+    # This standalone convenience sound is available on Windows only.
+    try:
+        import winsound
+    except ImportError:
+        return
 
     threading.Thread(
         target=winsound.Beep,

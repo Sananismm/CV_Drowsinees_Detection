@@ -11,3 +11,7 @@ Start, Stop and Reset session control the pipeline. Camera settings persists the
 A green NORMAL state is trusted only while observation status is OK. Insufficient evidence, sensor fault or stale delivery is shown as UNAVAILABLE; a retained state is not a current assessment. The closed-eye fraction is EAR-based, not a validated P80 measurement. The evidence score is not a calibrated probability.
 
 By default, the app stores transition events in `~/.local/share/driveguard/history.sqlite3` (or `$XDG_DATA_HOME/driveguard/history.sqlite3`). The database is created with owner-only permissions and retains at most 100 sessions and 10,000 events. It contains timestamps, session identifiers, state, status, score and reason. It does not store video, images or landmark histories. Exported files contain these same event fields and should be handled as sensitive. Stale delivery caused by an inference hang is displayed but is not yet recorded in history; counts and durations cannot be treated as complete analytics.
+
+## Evaluation material
+
+See the [submission inventory](../deliverables/README.md) for recording scope and the [architecture](FINAL_ARCHITECTURE.md) for live module provenance. The software alert request is observable in regression evidence. Physical GPIO stays inactive.

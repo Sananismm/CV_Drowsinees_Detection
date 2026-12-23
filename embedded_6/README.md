@@ -1,60 +1,7 @@
-# SG6 — Embedded Deployment & System Integration
+# SG6 — Embedded deployment and integration
 
-## Driver Drowsiness Monitoring System
+The current deployment path is [DriveGuard Qt and runtime](../app/) using the [Jetson setup](../docs/JETSON_DEPLOYMENT_GUIDE.md). Install with `./scripts/setup_jetson.sh`, launch with `./scripts/run_driveguard.sh --camera 0`, and run `./scripts/run_tests.sh` from the root.
 
-**Course:** CS-477 Computer Vision  
-**Project:** Driver Drowsiness Monitoring  
-**Sub-Group:** SG6 — Embedded Deployment & System Integration  
-**Week:** Week 5  
+The [SG5-to-SG6 contract](sg5_handoff/README.md) and [consumer](sg5_handoff/consume.py) convert usable decisions into software alert requests and surface stale/fault states. The prototype watchdog, retry, fresh-session recovery, diagnostics and SQLite transition history live in [the app](../app/). The target reports and benchmarks are [here](../docs/FINAL_TEST_REPORT.md) and [here](../docs/FINAL_BENCHMARK_RESULTS.md). GPIO output, LED/buzzer timing, longer target stability and owner acceptance remain open.
 
----
-
-## 1. Overview
-
-SG6 is responsible for the embedded deployment and system integration layer of the Driver Drowsiness Monitoring project.
-
-The final objective of SG6 is to integrate the computer vision modules developed by SG1–SG5 and deploy the complete drowsiness-monitoring pipeline on the target embedded platform.
-
-At the current stage, Jetson hardware has not yet been issued to the project group. Therefore, Week 5 SG6 work focuses on:
-
-- Understanding the complete system pipeline.
-- Defining how SG1–SG5 modules connect together.
-- Verifying expected module inputs and outputs.
-- Preparing the repository for future integration.
-- Identifying dependencies between sub-groups.
-- Preparing the software architecture for later Jetson deployment.
-
-Hardware-specific benchmarking such as FPS, latency, GPU utilization, and memory usage will be performed once the Jetson platform becomes available.
-
----
-
-# 2. Overall System Pipeline
-
-The Driver Drowsiness Monitoring system follows the pipeline:
-
-```text
-Camera
-   │
-   ▼
-SG1 — Face & Landmark Detection
-   │
-   ▼
- ┌─────────────────────────────┐
- │                             │
- ▼                             ▼
-SG2 — Eye / Blink          SG3 — Yawn /
-Analysis                   Facial Cue Analysis
- │                             │
- └──────────────┬──────────────┘
-                │
-                ▼
-SG4 — Temporal Behaviour Analysis
-                │
-                ▼
-SG5 — Drowsiness Decision & Alert Logic
-                │
-                ▼
-SG6 — Embedded Integration
-                │
-                ▼
-             ALERT
+The [historical Haar/YuNet result](BENCHMARK_RESULTS.md) is detector-only. [Week 5](https://github.com/Sananismm/CV_Drowsinees_Detection/blob/59061bcfe24c588a764fbf8a38e474a44c5ceaac/embedded_6/README.md) and [midterm documents](docs/README.md) describe older work. See the [demo inventory](../deliverables/README.md) for recording status.
