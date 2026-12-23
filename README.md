@@ -3,6 +3,10 @@ CS-477 Computer Vision, NUST SEECS. Team G1-D2, led by Muhammad Sanan Khan. Driv
 
 [Submission checklist](FINAL_SUBMISSION_CHECKLIST.md) · [All deliverables and demo links](deliverables/README.md) · [System Engineering Document](deliverables/system_engineering/README.md) · [Face-Off PPTX](deliverables/face_off/DriveGuard_Competition_Pitch.pptx) · [Release location](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) (pending)
 
+![DriveGuard dashboard displaying synthetic replay](docs/assets/driveguard-simulation.png)
+
+*DriveGuard dashboard in synthetic replay mode. The replay uses scripted cues and has no camera or GPIO access.*
+
 ## Architecture
 
 Camera or recorded video → SG1 MediaPipe landmarks → SG2 eye cues and SG3 mouth cues → SG4 temporal evidence → SG5 decision/status → SG6 watchdog, dashboard and software alert requests.
