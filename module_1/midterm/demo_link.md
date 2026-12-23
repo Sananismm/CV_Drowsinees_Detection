@@ -7,3 +7,7 @@ Sources, in montage order: `P10427801_na`, `P1043061_na`, `P1043079_na`, `P10430
 For the executable live or saved-input demonstration, use [code/README.md](code/README.md). Show both a returned face and a no-face case; explain the schema and configuration. Source `P1043079_na` frame 576 is a real black-frame NO_FACE example; it is outside these 100-frame excerpts. A successful preview does not validate every landmark.
 
 `demo_manifest.json` records the input annotated-file hashes, output hash, dimensions and decoded frame count. The montage and file hashes preserve traceability; they do not establish a new accuracy evaluation.
+
+## Additional SG-1 demo
+
+[Play/download facial_landmarks.mp4](../rename_video/facial_landmarks.mp4). This 18.24-second video was added on 23 December 2026 as additional demonstration footage.
