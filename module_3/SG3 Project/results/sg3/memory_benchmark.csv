@@ -1,0 +1,3 @@
+Method,Frames,Detected_Yawns,Mean_Latency_ms,Processing_FPS,Baseline_RAM_MB,Peak_RAM_MB,Additional_RAM_MB
+A,2932,15,1.4744,59.57,37.42,223.11,185.7
+B,2932,15,1.7396,53.25,37.42,223.0,185.58

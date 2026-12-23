@@ -1,0 +1,389 @@
+schema_version,frame_id,timestamp_ms,timestamp_sec,face_valid,mouth_valid,mar,yawn_active,new_yawn_event,yawn_count,yawn_duration_sec,status
+sg3.v1,0,567,0.567,True,True,0.0794,False,False,0,0.0,NORMAL
+sg3.v1,1,629,0.629,True,True,0.0188,False,False,0,0.0,NORMAL
+sg3.v1,2,703,0.703,True,True,0.0079,False,False,0,0.0,NORMAL
+sg3.v1,3,768,0.768,True,True,0.0062,False,False,0,0.0,NORMAL
+sg3.v1,4,834,0.834,True,True,0.0098,False,False,0,0.0,NORMAL
+sg3.v1,5,897,0.897,True,True,0.0123,False,False,0,0.0,NORMAL
+sg3.v1,6,961,0.961,True,True,0.0256,False,False,0,0.0,NORMAL
+sg3.v1,7,1024,1.024,True,True,0.0278,False,False,0,0.0,NORMAL
+sg3.v1,8,1105,1.105,True,True,0.0161,False,False,0,0.0,NORMAL
+sg3.v1,9,1167,1.167,True,True,0.0113,False,False,0,0.0,NORMAL
+sg3.v1,10,1233,1.233,True,True,0.0185,False,False,0,0.0,NORMAL
+sg3.v1,11,1298,1.298,True,True,0.0125,False,False,0,0.0,NORMAL
+sg3.v1,12,1361,1.361,True,True,0.0106,False,False,0,0.0,NORMAL
+sg3.v1,13,1425,1.425,True,True,0.0094,False,False,0,0.0,NORMAL
+sg3.v1,14,1504,1.504,True,True,0.0111,False,False,0,0.0,NORMAL
+sg3.v1,15,1568,1.568,True,True,0.0155,False,False,0,0.0,NORMAL
+sg3.v1,16,1632,1.632,True,True,0.0169,False,False,0,0.0,NORMAL
+sg3.v1,17,1697,1.697,True,True,0.0377,False,False,0,0.0,NORMAL
+sg3.v1,18,1760,1.76,True,True,0.0908,False,False,0,0.0,NORMAL
+sg3.v1,19,1841,1.841,True,True,0.0359,False,False,0,0.0,NORMAL
+sg3.v1,20,1904,1.904,True,True,0.038,False,False,0,0.0,NORMAL
+sg3.v1,21,1967,1.967,True,True,0.0151,False,False,0,0.0,NORMAL
+sg3.v1,22,2032,2.032,True,True,0.0163,False,False,0,0.0,NORMAL
+sg3.v1,23,2095,2.095,True,True,0.0088,False,False,0,0.0,NORMAL
+sg3.v1,24,2161,2.161,True,True,0.0089,False,False,0,0.0,NORMAL
+sg3.v1,25,2240,2.24,True,True,0.0114,False,False,0,0.0,NORMAL
+sg3.v1,26,2305,2.305,True,True,0.0178,False,False,0,0.0,NORMAL
+sg3.v1,27,2369,2.369,True,True,0.0156,False,False,0,0.0,NORMAL
+sg3.v1,28,2433,2.433,True,True,0.0134,False,False,0,0.0,NORMAL
+sg3.v1,29,2498,2.498,True,True,0.0173,False,False,0,0.0,NORMAL
+sg3.v1,30,2560,2.56,True,True,0.012,False,False,0,0.0,NORMAL
+sg3.v1,31,2642,2.642,True,True,0.0085,False,False,0,0.0,NORMAL
+sg3.v1,32,2874,2.874,True,True,0.0149,False,False,0,0.0,NORMAL
+sg3.v1,33,2895,2.895,True,True,0.0123,False,False,0,0.0,NORMAL
+sg3.v1,34,2960,2.96,True,True,0.016,False,False,0,0.0,NORMAL
+sg3.v1,35,3040,3.04,True,True,0.012,False,False,0,0.0,NORMAL
+sg3.v1,36,3103,3.103,True,True,0.013,False,False,0,0.0,NORMAL
+sg3.v1,37,3167,3.167,True,True,0.0144,False,False,0,0.0,NORMAL
+sg3.v1,38,3232,3.232,True,True,0.0145,False,False,0,0.0,NORMAL
+sg3.v1,39,3296,3.296,True,True,0.0129,False,False,0,0.0,NORMAL
+sg3.v1,40,3376,3.376,True,True,0.0158,False,False,0,0.0,NORMAL
+sg3.v1,41,3439,3.439,True,True,0.016,False,False,0,0.0,NORMAL
+sg3.v1,42,3504,3.504,True,True,0.0148,False,False,0,0.0,NORMAL
+sg3.v1,43,3568,3.568,True,True,0.011,False,False,0,0.0,NORMAL
+sg3.v1,44,3633,3.633,True,True,0.0125,False,False,0,0.0,NORMAL
+sg3.v1,45,3698,3.698,True,True,0.0169,False,False,0,0.0,NORMAL
+sg3.v1,46,3778,3.778,True,True,0.0149,False,False,0,0.0,NORMAL
+sg3.v1,47,3842,3.842,True,True,0.0153,False,False,0,0.0,NORMAL
+sg3.v1,48,3904,3.904,True,True,0.0094,False,False,0,0.0,NORMAL
+sg3.v1,49,3970,3.97,True,True,0.0135,False,False,0,0.0,NORMAL
+sg3.v1,50,4032,4.032,True,True,0.0115,False,False,0,0.0,NORMAL
+sg3.v1,51,4098,4.098,True,True,0.0075,False,False,0,0.0,NORMAL
+sg3.v1,52,4175,4.175,True,True,0.0046,False,False,0,0.0,NORMAL
+sg3.v1,53,4241,4.241,True,True,0.0059,False,False,0,0.0,NORMAL
+sg3.v1,54,4305,4.305,True,True,0.0119,False,False,0,0.0,NORMAL
+sg3.v1,55,4370,4.37,True,True,0.0076,False,False,0,0.0,NORMAL
+sg3.v1,56,4434,4.434,True,True,0.0091,False,False,0,0.0,NORMAL
+sg3.v1,57,4514,4.514,True,True,0.0076,False,False,0,0.0,NORMAL
+sg3.v1,58,4577,4.577,True,True,0.0087,False,False,0,0.0,NORMAL
+sg3.v1,59,4640,4.64,True,True,0.0083,False,False,0,0.0,NORMAL
+sg3.v1,60,4705,4.705,True,True,0.0086,False,False,0,0.0,NORMAL
+sg3.v1,61,4770,4.77,True,True,0.0088,False,False,0,0.0,NORMAL
+sg3.v1,62,4833,4.833,True,True,0.0082,False,False,0,0.0,NORMAL
+sg3.v1,63,4915,4.915,True,True,0.0103,False,False,0,0.0,NORMAL
+sg3.v1,64,4979,4.979,True,True,0.0116,False,False,0,0.0,NORMAL
+sg3.v1,65,5041,5.041,True,True,0.0118,False,False,0,0.0,NORMAL
+sg3.v1,66,5103,5.103,True,True,0.0103,False,False,0,0.0,NORMAL
+sg3.v1,67,5168,5.168,True,True,0.0099,False,False,0,0.0,NORMAL
+sg3.v1,68,5232,5.232,True,True,0.0101,False,False,0,0.0,NORMAL
+sg3.v1,69,5314,5.314,True,True,0.0091,False,False,0,0.0,NORMAL
+sg3.v1,70,5377,5.377,True,True,0.0088,False,False,0,0.0,NORMAL
+sg3.v1,71,5440,5.44,True,True,0.0079,False,False,0,0.0,NORMAL
+sg3.v1,72,5505,5.505,True,True,0.0089,False,False,0,0.0,NORMAL
+sg3.v1,73,5570,5.57,True,True,0.0095,False,False,0,0.0,NORMAL
+sg3.v1,74,5634,5.634,True,True,0.0097,False,False,0,0.0,NORMAL
+sg3.v1,75,5714,5.714,True,True,0.0099,False,False,0,0.0,NORMAL
+sg3.v1,76,5777,5.777,True,True,0.0087,False,False,0,0.0,NORMAL
+sg3.v1,77,5842,5.842,True,True,0.0089,False,False,0,0.0,NORMAL
+sg3.v1,78,5907,5.907,True,True,0.0101,False,False,0,0.0,NORMAL
+sg3.v1,79,5970,5.97,True,True,0.0104,False,False,0,0.0,NORMAL
+sg3.v1,80,6047,6.047,True,True,0.0115,False,False,0,0.0,NORMAL
+sg3.v1,81,6112,6.112,True,True,0.011,False,False,0,0.0,NORMAL
+sg3.v1,82,6175,6.175,True,True,0.0127,False,False,0,0.0,NORMAL
+sg3.v1,83,6239,6.239,True,True,0.0074,False,False,0,0.0,NORMAL
+sg3.v1,84,6303,6.303,True,True,0.0066,False,False,0,0.0,NORMAL
+sg3.v1,85,6368,6.368,True,True,0.007,False,False,0,0.0,NORMAL
+sg3.v1,86,6447,6.447,True,True,0.0079,False,False,0,0.0,NORMAL
+sg3.v1,87,6513,6.513,True,True,0.0098,False,False,0,0.0,NORMAL
+sg3.v1,88,6576,6.576,True,True,0.0507,False,False,0,0.0,NORMAL
+sg3.v1,89,6640,6.64,True,True,0.0968,False,False,0,0.0,NORMAL
+sg3.v1,90,6703,6.703,True,True,0.1362,False,False,0,0.0,NORMAL
+sg3.v1,91,6768,6.768,True,True,0.1652,False,False,0,0.0,NORMAL
+sg3.v1,92,6850,6.85,True,True,0.1897,False,False,0,0.0,NORMAL
+sg3.v1,93,6914,6.914,True,True,0.2281,False,False,0,0.0,NORMAL
+sg3.v1,94,6978,6.978,True,True,0.2264,False,False,0,0.0,NORMAL
+sg3.v1,95,7041,7.041,True,True,0.2278,False,False,0,0.0,NORMAL
+sg3.v1,96,7106,7.106,True,True,0.237,False,False,0,0.0,NORMAL
+sg3.v1,97,7185,7.185,True,True,0.2415,False,False,0,0.0,NORMAL
+sg3.v1,98,7247,7.247,True,True,0.2494,False,False,0,0.0,NORMAL
+sg3.v1,99,7312,7.312,True,True,0.2615,False,False,0,0.0,NORMAL
+sg3.v1,100,7377,7.377,True,True,0.2728,False,False,0,0.0,NORMAL
+sg3.v1,101,7442,7.442,True,True,0.306,False,False,0,0.0,NORMAL
+sg3.v1,102,7506,7.506,True,True,0.3237,False,False,0,0.0,NORMAL
+sg3.v1,103,7586,7.586,True,True,0.377,False,False,0,0.0,NORMAL
+sg3.v1,104,7649,7.649,True,True,0.3809,False,False,0,0.0,NORMAL
+sg3.v1,105,7711,7.711,True,True,0.3988,False,False,0,0.0,NORMAL
+sg3.v1,106,7775,7.775,True,True,0.4118,False,False,0,0.0,NORMAL
+sg3.v1,107,7842,7.842,True,True,0.4018,False,False,0,0.0,NORMAL
+sg3.v1,108,7906,7.906,True,True,0.3957,False,False,0,0.0,NORMAL
+sg3.v1,109,7986,7.986,True,True,0.383,False,False,0,0.0,NORMAL
+sg3.v1,110,8048,8.048,True,True,0.3962,False,False,0,0.0,NORMAL
+sg3.v1,111,8111,8.111,True,True,0.4025,False,False,0,0.0,NORMAL
+sg3.v1,112,8179,8.179,True,True,0.4147,False,False,0,0.0,NORMAL
+sg3.v1,113,8242,8.242,True,True,0.4181,False,False,0,0.0,NORMAL
+sg3.v1,114,8305,8.305,True,True,0.4339,False,False,0,0.0,NORMAL
+sg3.v1,115,8386,8.386,True,True,0.4415,False,False,0,0.0,NORMAL
+sg3.v1,116,8450,8.45,True,True,0.4432,False,False,0,0.0,NORMAL
+sg3.v1,117,8513,8.513,True,True,0.4468,False,False,0,0.0,NORMAL
+sg3.v1,118,8578,8.578,True,True,0.454,False,False,0,0.0,NORMAL
+sg3.v1,119,8642,8.642,True,True,0.4531,False,False,0,0.0,NORMAL
+sg3.v1,120,8722,8.722,True,True,0.4382,False,False,0,0.0,NORMAL
+sg3.v1,121,8786,8.786,True,True,0.4262,False,False,0,0.0,NORMAL
+sg3.v1,122,8850,8.85,True,True,0.4065,False,False,0,0.0,NORMAL
+sg3.v1,123,8914,8.914,True,True,0.4033,False,False,0,0.0,NORMAL
+sg3.v1,124,8977,8.977,True,True,0.4095,False,False,0,0.0,NORMAL
+sg3.v1,125,9042,9.042,True,True,0.4431,False,False,0,0.0,NORMAL
+sg3.v1,126,9121,9.121,True,True,0.4975,False,False,0,0.0,NORMAL
+sg3.v1,127,9185,9.185,True,True,0.5083,False,False,0,0.0,POSSIBLE YAWN
+sg3.v1,128,9250,9.25,True,True,0.5215,False,False,0,0.065,POSSIBLE YAWN
+sg3.v1,129,9311,9.311,True,True,0.5269,False,False,0,0.126,POSSIBLE YAWN
+sg3.v1,130,9378,9.378,True,True,0.5554,False,False,0,0.193,POSSIBLE YAWN
+sg3.v1,131,9443,9.443,True,True,0.5459,False,False,0,0.258,POSSIBLE YAWN
+sg3.v1,132,9522,9.522,True,True,0.5377,False,False,0,0.337,POSSIBLE YAWN
+sg3.v1,133,9585,9.585,True,True,0.521,False,False,0,0.4,POSSIBLE YAWN
+sg3.v1,134,9650,9.65,True,True,0.3738,False,False,0,0.4,POSSIBLE YAWN
+sg3.v1,135,9714,9.714,True,True,0.1349,False,False,0,0.4,POSSIBLE YAWN
+sg3.v1,136,9776,9.776,True,True,0.035,False,False,0,0.4,POSSIBLE YAWN
+sg3.v1,137,9857,9.857,True,True,0.0145,False,False,0,0.0,NORMAL
+sg3.v1,138,9922,9.922,True,True,0.0104,False,False,0,0.0,NORMAL
+sg3.v1,139,9986,9.986,True,True,0.0091,False,False,0,0.0,NORMAL
+sg3.v1,140,10050,10.05,True,True,0.0073,False,False,0,0.0,NORMAL
+sg3.v1,141,10114,10.114,True,True,0.0062,False,False,0,0.0,NORMAL
+sg3.v1,142,10178,10.178,True,True,0.0057,False,False,0,0.0,NORMAL
+sg3.v1,143,10255,10.255,True,True,0.0059,False,False,0,0.0,NORMAL
+sg3.v1,144,10319,10.319,True,True,0.0055,False,False,0,0.0,NORMAL
+sg3.v1,145,10384,10.384,True,True,0.0059,False,False,0,0.0,NORMAL
+sg3.v1,146,10447,10.447,True,True,0.0057,False,False,0,0.0,NORMAL
+sg3.v1,147,10513,10.513,True,True,0.0059,False,False,0,0.0,NORMAL
+sg3.v1,148,10578,10.578,True,True,0.0022,False,False,0,0.0,NORMAL
+sg3.v1,149,10658,10.658,True,True,0.0032,False,False,0,0.0,NORMAL
+sg3.v1,150,10722,10.722,True,True,0.0038,False,False,0,0.0,NORMAL
+sg3.v1,151,10785,10.785,True,True,0.0052,False,False,0,0.0,NORMAL
+sg3.v1,152,10850,10.85,True,True,0.005,False,False,0,0.0,NORMAL
+sg3.v1,153,10913,10.913,True,True,0.0028,False,False,0,0.0,NORMAL
+sg3.v1,154,10978,10.978,True,True,0.0042,False,False,0,0.0,NORMAL
+sg3.v1,155,11058,11.058,True,True,0.0039,False,False,0,0.0,NORMAL
+sg3.v1,156,11122,11.122,True,True,0.0103,False,False,0,0.0,NORMAL
+sg3.v1,157,11186,11.186,True,True,0.0909,False,False,0,0.0,NORMAL
+sg3.v1,158,11249,11.249,True,True,0.1914,False,False,0,0.0,NORMAL
+sg3.v1,159,11314,11.314,True,True,0.2005,False,False,0,0.0,NORMAL
+sg3.v1,160,11394,11.394,True,True,0.2978,False,False,0,0.0,NORMAL
+sg3.v1,161,11456,11.456,True,True,0.3495,False,False,0,0.0,NORMAL
+sg3.v1,162,11522,11.522,True,True,0.3894,False,False,0,0.0,NORMAL
+sg3.v1,163,11586,11.586,True,True,0.4636,False,False,0,0.0,NORMAL
+sg3.v1,164,11650,11.65,True,True,0.5018,False,False,0,0.0,POSSIBLE YAWN
+sg3.v1,165,11714,11.714,True,True,0.5725,False,False,0,0.064,POSSIBLE YAWN
+sg3.v1,166,11794,11.794,True,True,0.5944,False,False,0,0.144,POSSIBLE YAWN
+sg3.v1,167,11858,11.858,True,True,0.6319,False,False,0,0.208,POSSIBLE YAWN
+sg3.v1,168,11922,11.922,True,True,0.6118,False,False,0,0.272,POSSIBLE YAWN
+sg3.v1,169,11985,11.985,True,True,0.6099,False,False,0,0.335,POSSIBLE YAWN
+sg3.v1,170,12047,12.047,True,True,0.5736,False,False,0,0.397,POSSIBLE YAWN
+sg3.v1,171,12114,12.114,True,True,0.5903,False,False,0,0.464,POSSIBLE YAWN
+sg3.v1,172,12194,12.194,True,True,0.62,False,False,0,0.544,POSSIBLE YAWN
+sg3.v1,173,12257,12.257,True,True,0.6133,False,False,0,0.607,POSSIBLE YAWN
+sg3.v1,174,12322,12.322,True,True,0.6607,False,False,0,0.672,POSSIBLE YAWN
+sg3.v1,175,12386,12.386,True,True,0.6834,False,False,0,0.736,POSSIBLE YAWN
+sg3.v1,176,12450,12.45,True,True,0.6815,False,False,0,0.8,POSSIBLE YAWN
+sg3.v1,177,12514,12.514,True,True,0.7127,False,False,0,0.864,POSSIBLE YAWN
+sg3.v1,178,12594,12.594,True,True,0.6858,False,False,0,0.944,POSSIBLE YAWN
+sg3.v1,179,12658,12.658,True,True,0.6676,False,False,0,1.008,POSSIBLE YAWN
+sg3.v1,180,12722,12.722,True,True,0.6641,False,False,0,1.072,POSSIBLE YAWN
+sg3.v1,181,12786,12.786,True,True,0.6402,False,False,0,1.136,POSSIBLE YAWN
+sg3.v1,182,12850,12.85,True,True,0.6458,False,False,0,1.2,POSSIBLE YAWN
+sg3.v1,183,12927,12.927,True,True,0.6517,False,False,0,1.277,POSSIBLE YAWN
+sg3.v1,184,12994,12.994,True,True,0.6555,False,False,0,1.344,POSSIBLE YAWN
+sg3.v1,185,13058,13.058,True,True,0.6636,False,False,0,1.408,POSSIBLE YAWN
+sg3.v1,186,13122,13.122,True,True,0.6736,False,False,0,1.472,POSSIBLE YAWN
+sg3.v1,187,13186,13.186,True,True,0.6674,True,True,1,1.536,YAWNING
+sg3.v1,188,13248,13.248,True,True,0.6824,True,False,1,1.598,YAWNING
+sg3.v1,189,13330,13.33,True,True,0.6871,True,False,1,1.68,YAWNING
+sg3.v1,190,13392,13.392,True,True,0.6889,True,False,1,1.742,YAWNING
+sg3.v1,191,13455,13.455,True,True,0.7034,True,False,1,1.805,YAWNING
+sg3.v1,192,13519,13.519,True,True,0.7207,True,False,1,1.869,YAWNING
+sg3.v1,193,13586,13.586,True,True,0.7059,True,False,1,1.936,YAWNING
+sg3.v1,194,13648,13.648,True,True,0.6864,True,False,1,1.998,YAWNING
+sg3.v1,195,13727,13.727,True,True,0.6834,True,False,1,2.077,YAWNING
+sg3.v1,196,13792,13.792,True,True,0.692,True,False,1,2.142,YAWNING
+sg3.v1,197,13858,13.858,True,True,0.6785,True,False,1,2.208,YAWNING
+sg3.v1,198,13922,13.922,True,True,0.6698,True,False,1,2.272,YAWNING
+sg3.v1,199,13986,13.986,True,True,0.6596,True,False,1,2.336,YAWNING
+sg3.v1,200,14064,14.064,True,True,0.6692,True,False,1,2.414,YAWNING
+sg3.v1,201,14128,14.128,True,True,0.6504,True,False,1,2.478,YAWNING
+sg3.v1,202,14191,14.191,True,True,0.6022,True,False,1,2.541,YAWNING
+sg3.v1,203,14256,14.256,True,True,0.5424,True,False,1,2.606,YAWNING
+sg3.v1,204,14322,14.322,True,True,0.4963,True,False,1,2.672,YAWNING
+sg3.v1,205,14386,14.386,True,True,0.408,True,False,1,2.672,YAWNING
+sg3.v1,206,14466,14.466,True,True,0.3527,True,False,1,2.672,YAWNING
+sg3.v1,207,14530,14.53,True,True,0.2795,False,False,1,0.0,NORMAL
+sg3.v1,208,14593,14.593,True,True,0.2148,False,False,1,0.0,NORMAL
+sg3.v1,209,14657,14.657,True,True,0.131,False,False,1,0.0,NORMAL
+sg3.v1,210,14722,14.722,True,True,0.105,False,False,1,0.0,NORMAL
+sg3.v1,211,14787,14.787,True,True,0.0903,False,False,1,0.0,NORMAL
+sg3.v1,212,14866,14.866,True,True,0.0713,False,False,1,0.0,NORMAL
+sg3.v1,213,14930,14.93,True,True,0.0384,False,False,1,0.0,NORMAL
+sg3.v1,214,14995,14.995,True,True,0.0318,False,False,1,0.0,NORMAL
+sg3.v1,215,15058,15.058,True,True,0.0399,False,False,1,0.0,NORMAL
+sg3.v1,216,15122,15.122,True,True,0.0289,False,False,1,0.0,NORMAL
+sg3.v1,217,15186,15.186,True,True,0.0231,False,False,1,0.0,NORMAL
+sg3.v1,218,15266,15.266,True,True,0.0186,False,False,1,0.0,NORMAL
+sg3.v1,219,15328,15.328,True,True,0.0065,False,False,1,0.0,NORMAL
+sg3.v1,220,15391,15.391,True,True,0.0093,False,False,1,0.0,NORMAL
+sg3.v1,221,15458,15.458,True,True,0.0086,False,False,1,0.0,NORMAL
+sg3.v1,222,15521,15.521,True,True,0.0104,False,False,1,0.0,NORMAL
+sg3.v1,223,15602,15.602,True,True,0.0246,False,False,1,0.0,NORMAL
+sg3.v1,224,15666,15.666,True,True,0.0148,False,False,1,0.0,NORMAL
+sg3.v1,225,15730,15.73,True,True,0.007,False,False,1,0.0,NORMAL
+sg3.v1,226,15794,15.794,True,True,0.0105,False,False,1,0.0,NORMAL
+sg3.v1,227,15858,15.858,True,True,0.0106,False,False,1,0.0,NORMAL
+sg3.v1,228,15920,15.92,True,True,0.0101,False,False,1,0.0,NORMAL
+sg3.v1,229,16001,16.001,True,True,0.0114,False,False,1,0.0,NORMAL
+sg3.v1,230,16065,16.065,True,True,0.0088,False,False,1,0.0,NORMAL
+sg3.v1,231,16130,16.13,True,True,0.025,False,False,1,0.0,NORMAL
+sg3.v1,232,16194,16.194,True,True,0.0521,False,False,1,0.0,NORMAL
+sg3.v1,233,16258,16.258,True,True,0.1053,False,False,1,0.0,NORMAL
+sg3.v1,234,16322,16.322,True,True,0.1204,False,False,1,0.0,NORMAL
+sg3.v1,235,16402,16.402,True,True,0.1788,False,False,1,0.0,NORMAL
+sg3.v1,236,16466,16.466,True,True,0.2585,False,False,1,0.0,NORMAL
+sg3.v1,237,16530,16.53,True,True,0.2745,False,False,1,0.0,NORMAL
+sg3.v1,238,16593,16.593,True,True,0.2619,False,False,1,0.0,NORMAL
+sg3.v1,239,16658,16.658,True,True,0.2508,False,False,1,0.0,NORMAL
+sg3.v1,240,16738,16.738,True,True,0.2659,False,False,1,0.0,NORMAL
+sg3.v1,241,16802,16.802,True,True,0.2526,False,False,1,0.0,NORMAL
+sg3.v1,242,16866,16.866,True,True,0.3043,False,False,1,0.0,NORMAL
+sg3.v1,243,16930,16.93,True,True,0.3309,False,False,1,0.0,NORMAL
+sg3.v1,244,16994,16.994,True,True,0.3276,False,False,1,0.0,NORMAL
+sg3.v1,245,17058,17.058,True,True,0.3272,False,False,1,0.0,NORMAL
+sg3.v1,246,17137,17.137,True,True,0.31,False,False,1,0.0,NORMAL
+sg3.v1,247,17202,17.202,True,True,0.2946,False,False,1,0.0,NORMAL
+sg3.v1,248,17266,17.266,True,True,0.2594,False,False,1,0.0,NORMAL
+sg3.v1,249,17329,17.329,True,True,0.2487,False,False,1,0.0,NORMAL
+sg3.v1,250,17393,17.393,True,True,0.251,False,False,1,0.0,NORMAL
+sg3.v1,251,17458,17.458,True,True,0.3092,False,False,1,0.0,NORMAL
+sg3.v1,252,17538,17.538,True,True,0.3645,False,False,1,0.0,NORMAL
+sg3.v1,253,17602,17.602,True,True,0.4265,False,False,1,0.0,NORMAL
+sg3.v1,254,17666,17.666,True,True,0.4482,False,False,1,0.0,NORMAL
+sg3.v1,255,17730,17.73,True,True,0.4515,False,False,1,0.0,NORMAL
+sg3.v1,256,17794,17.794,True,True,0.4465,False,False,1,0.0,NORMAL
+sg3.v1,257,17858,17.858,True,True,0.4328,False,False,1,0.0,NORMAL
+sg3.v1,258,17937,17.937,True,True,0.4474,False,False,1,0.0,NORMAL
+sg3.v1,259,18002,18.002,True,True,0.4588,False,False,1,0.0,NORMAL
+sg3.v1,260,18066,18.066,True,True,0.4529,False,False,1,0.0,NORMAL
+sg3.v1,261,18130,18.13,True,True,0.4594,False,False,1,0.0,NORMAL
+sg3.v1,262,18194,18.194,True,True,0.4715,False,False,1,0.0,NORMAL
+sg3.v1,263,18274,18.274,True,True,0.4706,False,False,1,0.0,NORMAL
+sg3.v1,264,18336,18.336,True,True,0.4792,False,False,1,0.0,NORMAL
+sg3.v1,265,18402,18.402,True,True,0.5318,False,False,1,0.0,POSSIBLE YAWN
+sg3.v1,266,18466,18.466,True,True,0.5399,False,False,1,0.064,POSSIBLE YAWN
+sg3.v1,267,18530,18.53,True,True,0.562,False,False,1,0.128,POSSIBLE YAWN
+sg3.v1,268,18594,18.594,True,True,0.5738,False,False,1,0.192,POSSIBLE YAWN
+sg3.v1,269,18674,18.674,True,True,0.5929,False,False,1,0.272,POSSIBLE YAWN
+sg3.v1,270,18738,18.738,True,True,0.599,False,False,1,0.336,POSSIBLE YAWN
+sg3.v1,271,18802,18.802,True,True,0.5479,False,False,1,0.4,POSSIBLE YAWN
+sg3.v1,272,18866,18.866,True,True,0.3777,False,False,1,0.4,POSSIBLE YAWN
+sg3.v1,273,18930,18.93,True,True,0.2251,False,False,1,0.4,POSSIBLE YAWN
+sg3.v1,274,18995,18.995,True,True,0.1388,False,False,1,0.4,POSSIBLE YAWN
+sg3.v1,275,19074,19.074,True,True,0.0898,False,False,1,0.0,NORMAL
+sg3.v1,276,19138,19.138,True,True,0.0576,False,False,1,0.0,NORMAL
+sg3.v1,277,19202,19.202,True,True,0.0659,False,False,1,0.0,NORMAL
+sg3.v1,278,19265,19.265,True,True,0.0636,False,False,1,0.0,NORMAL
+sg3.v1,279,19329,19.329,True,True,0.0566,False,False,1,0.0,NORMAL
+sg3.v1,280,19409,19.409,True,True,0.0657,False,False,1,0.0,NORMAL
+sg3.v1,281,19473,19.473,True,True,0.0384,False,False,1,0.0,NORMAL
+sg3.v1,282,19538,19.538,True,True,0.0355,False,False,1,0.0,NORMAL
+sg3.v1,283,19602,19.602,True,True,0.0205,False,False,1,0.0,NORMAL
+sg3.v1,284,19666,19.666,True,True,0.0189,False,False,1,0.0,NORMAL
+sg3.v1,285,19730,19.73,True,True,0.0383,False,False,1,0.0,NORMAL
+sg3.v1,286,19809,19.809,True,True,0.0254,False,False,1,0.0,NORMAL
+sg3.v1,287,19873,19.873,True,True,0.0171,False,False,1,0.0,NORMAL
+sg3.v1,288,19939,19.939,True,True,0.0167,False,False,1,0.0,NORMAL
+sg3.v1,289,20002,20.002,True,True,0.0168,False,False,1,0.0,NORMAL
+sg3.v1,290,20063,20.063,True,True,0.0113,False,False,1,0.0,NORMAL
+sg3.v1,291,20130,20.13,True,True,0.0075,False,False,1,0.0,NORMAL
+sg3.v1,292,20210,20.21,True,True,0.0084,False,False,1,0.0,NORMAL
+sg3.v1,293,20273,20.273,True,True,0.0135,False,False,1,0.0,NORMAL
+sg3.v1,294,20337,20.337,True,True,0.0213,False,False,1,0.0,NORMAL
+sg3.v1,295,20402,20.402,True,True,0.0161,False,False,1,0.0,NORMAL
+sg3.v1,296,20466,20.466,True,True,0.0174,False,False,1,0.0,NORMAL
+sg3.v1,297,20530,20.53,True,True,0.0615,False,False,1,0.0,NORMAL
+sg3.v1,298,20609,20.609,True,True,0.2236,False,False,1,0.0,NORMAL
+sg3.v1,299,20674,20.674,True,True,0.3354,False,False,1,0.0,NORMAL
+sg3.v1,300,20738,20.738,True,True,0.4763,False,False,1,0.0,NORMAL
+sg3.v1,301,20802,20.802,True,True,0.5484,False,False,1,0.0,POSSIBLE YAWN
+sg3.v1,302,20866,20.866,True,True,0.6132,False,False,1,0.064,POSSIBLE YAWN
+sg3.v1,303,20946,20.946,True,True,0.6664,False,False,1,0.144,POSSIBLE YAWN
+sg3.v1,304,21010,21.01,True,True,0.7058,False,False,1,0.208,POSSIBLE YAWN
+sg3.v1,305,21074,21.074,True,True,0.7328,False,False,1,0.272,POSSIBLE YAWN
+sg3.v1,306,21138,21.138,True,True,0.7957,False,False,1,0.336,POSSIBLE YAWN
+sg3.v1,307,21202,21.202,True,True,0.8332,False,False,1,0.4,POSSIBLE YAWN
+sg3.v1,308,21266,21.266,True,True,0.957,False,False,1,0.464,POSSIBLE YAWN
+sg3.v1,309,21345,21.345,True,True,1.0498,False,False,1,0.543,POSSIBLE YAWN
+sg3.v1,310,21410,21.41,True,True,1.1062,False,False,1,0.608,POSSIBLE YAWN
+sg3.v1,311,21471,21.471,True,True,1.0905,False,False,1,0.669,POSSIBLE YAWN
+sg3.v1,312,21538,21.538,True,True,1.0206,False,False,1,0.736,POSSIBLE YAWN
+sg3.v1,313,21602,21.602,True,True,0.989,False,False,1,0.8,POSSIBLE YAWN
+sg3.v1,314,21666,21.666,True,True,0.9777,False,False,1,0.864,POSSIBLE YAWN
+sg3.v1,315,21745,21.745,True,True,0.9931,False,False,1,0.943,POSSIBLE YAWN
+sg3.v1,316,21810,21.81,True,True,0.9972,False,False,1,1.008,POSSIBLE YAWN
+sg3.v1,317,21874,21.874,True,True,1.0116,False,False,1,1.072,POSSIBLE YAWN
+sg3.v1,318,21938,21.938,True,True,0.9934,False,False,1,1.136,POSSIBLE YAWN
+sg3.v1,319,22002,22.002,True,True,0.9881,False,False,1,1.2,POSSIBLE YAWN
+sg3.v1,320,22065,22.065,True,True,0.9771,False,False,1,1.263,POSSIBLE YAWN
+sg3.v1,321,22146,22.146,True,True,0.9871,False,False,1,1.344,POSSIBLE YAWN
+sg3.v1,322,22210,22.21,True,True,0.9619,False,False,1,1.408,POSSIBLE YAWN
+sg3.v1,323,22274,22.274,True,True,0.9419,False,False,1,1.472,POSSIBLE YAWN
+sg3.v1,324,22338,22.338,True,True,0.9376,True,True,2,1.536,YAWNING
+sg3.v1,325,22401,22.401,True,True,0.9172,True,False,2,1.599,YAWNING
+sg3.v1,326,22479,22.479,True,True,0.9217,True,False,2,1.677,YAWNING
+sg3.v1,327,22543,22.543,True,True,0.95,True,False,2,1.741,YAWNING
+sg3.v1,328,22609,22.609,True,True,0.9456,True,False,2,1.807,YAWNING
+sg3.v1,329,22673,22.673,True,True,0.9387,True,False,2,1.871,YAWNING
+sg3.v1,330,22738,22.738,True,True,0.9204,True,False,2,1.936,YAWNING
+sg3.v1,331,22802,22.802,True,True,0.881,True,False,2,2.0,YAWNING
+sg3.v1,332,22879,22.879,True,True,0.8173,True,False,2,2.077,YAWNING
+sg3.v1,333,22944,22.944,True,True,0.7707,True,False,2,2.142,YAWNING
+sg3.v1,334,23007,23.007,True,True,0.6655,True,False,2,2.205,YAWNING
+sg3.v1,335,23071,23.071,True,True,0.512,True,False,2,2.269,YAWNING
+sg3.v1,336,23138,23.138,True,True,0.3505,True,False,2,2.269,YAWNING
+sg3.v1,337,23202,23.202,True,True,0.2523,True,False,2,2.269,YAWNING
+sg3.v1,338,23280,23.28,True,True,0.2124,False,False,2,0.0,NORMAL
+sg3.v1,339,23346,23.346,True,True,0.0711,False,False,2,0.0,NORMAL
+sg3.v1,340,23410,23.41,True,True,0.0423,False,False,2,0.0,NORMAL
+sg3.v1,341,23474,23.474,True,True,0.0202,False,False,2,0.0,NORMAL
+sg3.v1,342,23537,23.537,True,True,0.0083,False,False,2,0.0,NORMAL
+sg3.v1,343,23618,23.618,True,True,0.0024,False,False,2,0.0,NORMAL
+sg3.v1,344,23681,23.681,True,True,0.0029,False,False,2,0.0,NORMAL
+sg3.v1,345,23746,23.746,True,True,0.0086,False,False,2,0.0,NORMAL
+sg3.v1,346,23810,23.81,True,True,0.0043,False,False,2,0.0,NORMAL
+sg3.v1,347,23874,23.874,True,True,0.0069,False,False,2,0.0,NORMAL
+sg3.v1,348,23938,23.938,True,True,0.0041,False,False,2,0.0,NORMAL
+sg3.v1,349,24018,24.018,True,True,0.0127,False,False,2,0.0,NORMAL
+sg3.v1,350,24082,24.082,True,True,0.0167,False,False,2,0.0,NORMAL
+sg3.v1,351,24145,24.145,True,True,0.0491,False,False,2,0.0,NORMAL
+sg3.v1,352,24210,24.21,True,True,0.0427,False,False,2,0.0,NORMAL
+sg3.v1,353,24274,24.274,True,True,0.0336,False,False,2,0.0,NORMAL
+sg3.v1,354,24338,24.338,True,True,0.0629,False,False,2,0.0,NORMAL
+sg3.v1,355,24417,24.417,True,True,0.0581,False,False,2,0.0,NORMAL
+sg3.v1,356,24481,24.481,True,True,0.1044,False,False,2,0.0,NORMAL
+sg3.v1,357,24547,24.547,True,True,0.2082,False,False,2,0.0,NORMAL
+sg3.v1,358,24610,24.61,True,True,0.154,False,False,2,0.0,NORMAL
+sg3.v1,359,24674,24.674,True,True,0.0636,False,False,2,0.0,NORMAL
+sg3.v1,360,24737,24.737,True,True,0.0176,False,False,2,0.0,NORMAL
+sg3.v1,361,24818,24.818,True,True,0.002,False,False,2,0.0,NORMAL
+sg3.v1,362,24882,24.882,True,True,0.0058,False,False,2,0.0,NORMAL
+sg3.v1,363,24946,24.946,True,True,0.0059,False,False,2,0.0,NORMAL
+sg3.v1,364,25010,25.01,True,True,0.003,False,False,2,0.0,NORMAL
+sg3.v1,365,25072,25.072,True,True,0.0043,False,False,2,0.0,NORMAL
+sg3.v1,366,25153,25.153,True,True,0.0029,False,False,2,0.0,NORMAL
+sg3.v1,367,25218,25.218,True,True,0.0044,False,False,2,0.0,NORMAL
+sg3.v1,368,25282,25.282,True,True,0.0023,False,False,2,0.0,NORMAL
+sg3.v1,369,25346,25.346,True,True,0.0022,False,False,2,0.0,NORMAL
+sg3.v1,370,25410,25.41,True,True,0.0079,False,False,2,0.0,NORMAL
+sg3.v1,371,25474,25.474,True,True,0.0074,False,False,2,0.0,NORMAL
+sg3.v1,372,25553,25.553,True,True,0.0027,False,False,2,0.0,NORMAL
+sg3.v1,373,25618,25.618,True,True,0.0027,False,False,2,0.0,NORMAL
+sg3.v1,374,25682,25.682,True,True,0.0044,False,False,2,0.0,NORMAL
+sg3.v1,375,25746,25.746,True,True,0.006,False,False,2,0.0,NORMAL
+sg3.v1,376,25810,25.81,True,True,0.0049,False,False,2,0.0,NORMAL
+sg3.v1,377,25874,25.874,True,True,0.0046,False,False,2,0.0,NORMAL
+sg3.v1,378,25953,25.953,True,True,0.0035,False,False,2,0.0,NORMAL
+sg3.v1,379,26018,26.018,True,True,0.0028,False,False,2,0.0,NORMAL
+sg3.v1,380,26081,26.081,True,True,0.0045,False,False,2,0.0,NORMAL
+sg3.v1,381,26146,26.146,True,True,0.0044,False,False,2,0.0,NORMAL
+sg3.v1,382,26210,26.21,True,True,0.0045,False,False,2,0.0,NORMAL
+sg3.v1,383,26291,26.291,True,True,0.0033,False,False,2,0.0,NORMAL
+sg3.v1,384,26354,26.354,True,True,0.0053,False,False,2,0.0,NORMAL
+sg3.v1,385,26417,26.417,True,True,0.0046,False,False,2,0.0,NORMAL
+sg3.v1,386,26483,26.483,True,True,0.0051,False,False,2,0.0,NORMAL
+sg3.v1,387,26546,26.546,True,True,0.0041,False,False,2,0.0,NORMAL
