@@ -1,7 +1,7 @@
 # DriveGuard — driver drowsiness monitoring
 CS-477 Computer Vision, NUST SEECS. Team G1-D2, led by Muhammad Sanan Khan. DriveGuard monitors eye and mouth behavior over time on an NVIDIA Jetson Orin Nano. This is an academic prototype. Physical alert, reliable eye-closure and vehicle safety acceptance remain open.
 
-[Submission checklist](FINAL_SUBMISSION_CHECKLIST.md) · [All deliverables and demo links](deliverables/README.md) · [System Engineering Document](deliverables/system_engineering/README.md) · [Face-Off PPTX](deliverables/face_off/DriveGuard_Competition_Pitch.pptx) · [Release location](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) (pending)
+[Submission checklist](FINAL_SUBMISSION_CHECKLIST.md) · [All deliverables and demo links](deliverables/README.md) · [System Engineering Document](deliverables/system_engineering/README.md) · [Face-Off PPTX](deliverables/face_off/DriveGuard_Competition_Pitch.pptx) · [Academic release](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final)
 
 ![DriveGuard dashboard displaying synthetic replay](docs/assets/driveguard-simulation.png)
 
@@ -20,8 +20,8 @@ CS-477 Computer Vision, NUST SEECS. Team G1-D2, led by Muhammad Sanan Khan. Driv
 | SG4 final demo | [module_4/midterm/SG4_Demo_Final.mp4](module_4/midterm/SG4_Demo_Final.mp4) |
 | SG5 final demo | [module_5/midterm/SG5_Demo_Final.mp4](module_5/midterm/SG5_Demo_Final.mp4) |
 | SG6 final demo | [embedded_6/midterm/SG6_Demo_Final.mp4](embedded_6/midterm/SG6_Demo_Final.mp4) |
-| Full Jetson walkthrough | Pending `deliverables/demos/end_to_end/DriveGuard_End_to_End_Jetson.mp4`. [Recording procedure](deliverables/demos/end_to_end/README.md) |
-| Official GitHub Release | Pending [`v1.0-final`](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) |
+| Working Jetson prototype demo | [embedded_6/midterm/SG6_Demo_Final.mp4](embedded_6/midterm/SG6_Demo_Final.mp4) · [Demo scope](deliverables/demos/end_to_end/README.md) |
+| Official GitHub Release | [`v1.0-final`](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) |
 
 ## Architecture
 
