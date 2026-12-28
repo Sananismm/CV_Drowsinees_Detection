@@ -1,4 +1,8 @@
-# Record the integrated Jetson walkthrough
+# Working Jetson prototype demo
+
+The academic submission uses the [SG6 live dashboard recording](../../../embedded_6/midterm/SG6_Demo_Final.mp4). The approximately 22-second clip shows the dashboard reaching WARNING and DROWSY. Startup, deployment setup and physical alert actuation are outside its recorded scope.
+
+## Procedure for recording a full walkthrough
 
 Use an actual Jetson Orin Nano and a consenting stationary volunteer. Secure authorization for public distribution or provide an instructor-accessible private link. Avoid personal information, terminal secrets and identifiable footage without permission.
 

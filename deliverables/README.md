@@ -1,6 +1,6 @@
 # Submission deliverables
 
-The [checklist](../FINAL_SUBMISSION_CHECKLIST.md) records verification and missing items. The [final release URL](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) is reserved for publication after verification and approval.
+The [checklist](../FINAL_SUBMISSION_CHECKLIST.md) records verification and missing items. The [final release URL](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) contains the academic submission.
 
 | Item | File or evidence | Status |
 | --- | --- | --- |
@@ -12,4 +12,4 @@ The [checklist](../FINAL_SUBMISSION_CHECKLIST.md) records verification and missi
 | SG4 temporal behavior | [SG4_Demo_Final.mp4](../module_4/midterm/SG4_Demo_Final.mp4) | Recorded driver footage with temporal charts and cue events. 725 frames, 29.00 s. |
 | SG5 decisions | [SG5_Demo_Final.mp4](../module_5/midterm/SG5_Demo_Final.mp4) | Annotated recorded-input integration with SG5 score, status and NORMAL, WARNING and DROWSY outputs. 1,177 frames, 47.08 s. |
 | SG6 integration | [SG6_Demo_Final.mp4](../embedded_6/midterm/SG6_Demo_Final.mp4) | Live-camera dashboard showing WARNING and DROWSY. 671 frames, approximately 22.4 s. The clip alone leaves the device, commit and physical alert actuation unverified. |
-| End-to-end walkthrough | [Exact recording procedure](demos/end_to_end/README.md) | Pending `deliverables/demos/end_to_end/DriveGuard_End_to_End_Jetson.mp4` |
+| Working Jetson prototype demo | [SG6_Demo_Final.mp4](../embedded_6/midterm/SG6_Demo_Final.mp4) | Project lead selected the SG6 live dashboard recording for the submission. [Demo scope](demos/end_to_end/README.md) |

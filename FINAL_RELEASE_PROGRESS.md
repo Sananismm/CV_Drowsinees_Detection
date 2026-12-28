@@ -2,7 +2,7 @@
 
 ## Academic submission status
 
-PR #46 and PR #55 are on main. The [submission checklist](FINAL_SUBMISSION_CHECKLIST.md) tracks asset verification and the [deliverable index](deliverables/README.md) gives access paths. The prior production acceptance criteria remain open. The project lead approved publishing an academic release with these documented gates open after mandatory artifacts are verified. All six subgroup MP4s are recorded in their midterm folders. Release and tag remain pending until the complete Jetson walkthrough and final main commit are verified. Issue #20 remains open.
+PR #46 and PR #55 are on main. The [submission checklist](FINAL_SUBMISSION_CHECKLIST.md) tracks asset verification and the [deliverable index](deliverables/README.md) gives access paths. The prior production acceptance criteria remain open. The project lead approved publishing an academic release with these documented gates open after mandatory artifacts are verified. All six subgroup MP4s are recorded in their midterm folders. The project lead approved using the SG6 clip as the working prototype demo and publishing [`v1.0-final`](https://github.com/Sananismm/CV_Drowsinees_Detection/releases/tag/v1.0-final) with that evidence. Issue #20 remains open.
 
 ## Historical prototype work log
 
